@@ -282,38 +282,37 @@
                         </div>
                     </div>
 
-                    <!-- שלב 1: הזנת טלפון או אימייל -> מוחלף במקום בשדה קוד אימות לאחר שליחת הקוד -->
-                    <div id="reg-contact-container">
-                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">טלפון נייד (SMS) או אימייל</label>
-                        <div class="flex gap-2">
-                            <input id="reg-contact-input" type="text" required placeholder="050-0000000 או מייל" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
-                            <button type="button" onclick="sendOtpCode('reg')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm active:scale-95 transition">
-                                שלח קוד
-                            </button>
-                        </div>
+                    <!-- בחירת עיר שמורה (בית) -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">עיר מגורים שמורה (בית)</label>
+                        <select id="reg-city" class="w-full px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-sm font-bold text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                            <option value="באר שבע" selected>באר שבע</option>
+                            <option value="תל אביב - יפו">תל אביב - יפו</option>
+                            <option value="ירושלים">ירושלים</option>
+                            <option value="חיפה">חיפה</option>
+                            <option value="ראשון לציון">ראשון לציון</option>
+                            <option value="אשדוד">אשדוד</option>
+                            <option value="נתניה">נתניה</option>
+                            <option value="רחובות">רחובות</option>
+                            <option value="מודיעין">מודיעין</option>
+                            <option value="רמת הנגב">רמת הנגב</option>
+                            <option value="אילת">אילת</option>
+                        </select>
                     </div>
 
-                    <!-- שלב 2: שדה הזנת קוד האימות (מופיע בדיוק במקום שדה הטלפון) -->
-                    <div id="reg-otp-container" class="hidden animate-fade-in">
-                        <div class="flex items-center justify-between mb-1 px-2">
-                            <label class="text-xs font-black text-[#8ba324]">הזן קוד אימות שנשלח אליך</label>
-                            <button type="button" onclick="resetContactField('reg')" class="text-[11px] underline text-[#69bfe2] font-bold">שנה מספר/מייל</button>
-                        </div>
-                        <input id="reg-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="הזן קוד בן 4 ספרות (לדוגמה 1234)" class="w-full px-4 py-3 rounded-full bg-gray-50 border-2 border-[#8ba324] text-center tracking-[0.4em] font-black text-[#633907] focus:outline-none">
-                    </div>
-
-                    <!-- לחיצה אחת בלבד לאישור הצהרת גיל 18+ ותקנון ההתראות -->
+                    <!-- לחיצה אחת בלבד לאישור הצהרת גיל 18+, תקנון ההתראות וגישה למיקום -->
                     <div class="p-3.5 rounded-3xl bg-[#e8b9b8]/25 border border-[#e8b9b8]/60 space-y-2">
                         <label class="flex items-start gap-2.5 cursor-pointer">
                             <input id="reg-single-consent" type="checkbox" required class="mt-1 w-5 h-5 rounded-full accent-[#8ba324] shrink-0">
                             <span class="text-xs font-bold text-[#633907] leading-relaxed">
-                                אני מצהיר/ה כי אני מעל גיל 18 ומאשר/ת את תקנון ההתראות
+                                אני מצהיר/ה כי אני מעל גיל 18 ומאשר/ת את תקנון ההתראות וגישה למיקום
                             </span>
                         </label>
                         <button type="button" onclick="toggleTermsPreview()" class="text-[11px] font-bold text-[#69bfe2] underline pr-7">
-                            צפייה בחלק מתקנון ההתראות
+                            צפייה בחלק מתקנון ההתראות והמיקום
                         </button>
                         <div id="terms-preview-box" class="hidden text-[11px] text-[#633907]/80 bg-white/80 rounded-2xl p-2.5 leading-relaxed">
+                            • גישה למיקום המכשיר (GPS) מאפשרת איתור אימונים זמינים בקרבתך והתמקדות בעיר הבית השמורה.<br>
                             • תקבל/י התראה לטלפון כאשר מתאמן/ת מצטרפ/ת לאימון שפרסמת.<br>
                             • תקבל/י התראה על הודעות חדשות בצ'אט התיאום ואימונים זמינים בקרבתך.
                         </div>
@@ -325,7 +324,28 @@
                         <input id="reg-stay-logged" type="checkbox" checked class="w-5 h-5 accent-[#8ba324]">
                     </label>
 
-                    <button type="submit" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
+                    <!-- שלב 1: הזנת טלפון או אימייל -> מוחלף במקום בשדה קוד אימות לאחר שליחת הקוד -->
+                    <div id="reg-contact-container">
+                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">טלפון נייד (SMS) או אימייל</label>
+                        <div class="flex gap-2">
+                            <input id="reg-contact-input" type="text" required placeholder="050-0000000 או מייל" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                            <button type="button" onclick="sendOtpCode('reg')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm active:scale-95 transition">
+                                שלח קוד
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- שלב 2: שדה הזנת קוד האימות (מופיע בדיוק מעל כפתור הכניסה לאפליקציה) -->
+                    <div id="reg-otp-container" class="hidden animate-fade-in">
+                        <div class="flex items-center justify-between mb-1 px-2">
+                            <label class="text-xs font-black text-[#8ba324]">הזן קוד אימות שנשלח אליך</label>
+                            <button type="button" onclick="resetContactField('reg')" class="text-[11px] underline text-[#69bfe2] font-bold">שנה מספר/מייל</button>
+                        </div>
+                        <input id="reg-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="הזן קוד בן 4 ספרות (לדוגמה 1234)" class="w-full px-4 py-3 rounded-full bg-gray-50 border-2 border-[#8ba324] text-center tracking-[0.4em] font-black text-[#633907] focus:outline-none">
+                    </div>
+
+                    <!-- כפתור כניסה לאפליקציה ישירות מתחת לתיבת מילוי הקוד -->
+                    <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
                         כניסה לאפליקציה
                     </button>
                 </form>
@@ -445,12 +465,12 @@
                         <button type="button" onclick="openNewWorkoutModal()" class="px-3.5 py-2.5 rounded-full bg-[#d38b35] text-white font-black text-xs shadow-lg flex items-center gap-1.5 shrink-0 active:scale-95 transition">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>הוסף אימון</span>
-                        </button>
-                    </div>
-
-                    <!-- מעבר מהיר בין מוקדי ספורט בעיר -->
+                    <!-- מעבר מהיר בין מוקדי ספורט בעיר + כפתור בית לעיר השמורה -->
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto pb-1">
-                        <button type="button" onclick="flyToCityZone(31.2529, 34.7915, 'כל העיר')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-black shadow-sm whitespace-nowrap">כל העיר</button>
+                        <button type="button" onclick="flyToSavedHomeCity()" class="px-3.5 py-1.5 rounded-full bg-[#69bfe2] text-white text-[11px] font-black shadow-sm whitespace-nowrap flex items-center gap-1">
+                            <span>🏠 בית:</span>
+                            <span id="map-home-city-label">באר שבע</span>
+                        </button>
                         <button type="button" onclick="flyToCityZone(31.2568, 34.7882, 'פארק הסופרים')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הסופרים</button>
                         <button type="button" onclick="flyToCityZone(31.2625, 34.7995, 'הספורטק העירוני')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">הספורטק העירוני</button>
                         <button type="button" onclick="flyToCityZone(31.2455, 34.7810, 'פארק נחל באר שבע')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הנחל</button>
@@ -539,6 +559,22 @@
                         <input id="edit-profile-name" type="text" class="w-full px-4 py-2.5 rounded-full bg-white border border-gray-200 text-[#633907]">
                     </div>
                     <div>
+                        <label class="block text-xs font-bold text-[#633907] mb-1">עיר שמורה (בית)</label>
+                        <select id="edit-profile-city" class="w-full px-4 py-2.5 rounded-full bg-white border border-gray-200 text-sm font-bold text-[#633907]">
+                            <option value="באר שבע">באר שבע</option>
+                            <option value="תל אביב - יפו">תל אביב - יפו</option>
+                            <option value="ירושלים">ירושלים</option>
+                            <option value="חיפה">חיפה</option>
+                            <option value="ראשון לציון">ראשון לציון</option>
+                            <option value="אשדוד">אשדוד</option>
+                            <option value="נתניה">נתניה</option>
+                            <option value="רחובות">רחובות</option>
+                            <option value="מודיעין">מודיעין</option>
+                            <option value="רמת הנגב">רמת הנגב</option>
+                            <option value="אילת">אילת</option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-xs font-bold text-[#633907] mb-1">אזור אימונים מועדף</label>
                         <input id="edit-profile-zone" type="text" class="w-full px-4 py-2.5 rounded-full bg-white border border-gray-200 text-[#633907]">
                     </div>
@@ -608,18 +644,6 @@
                             <span class="text-sm font-bold text-[#633907]">שיתוף חברים</span>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-[#d38b35] text-white text-xs font-bold">שתף</span>
-                    </button>
-
-                    <!-- הפעלת הדמיית תזכורת למשתמש שלא התחבר מעל 3 ימים -->
-                    <button type="button" onclick="triggerInactivityReminderFlow(true)" class="w-full flex items-center justify-between py-2 border-t border-gray-100 text-right">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-[#69bfe2]/20 text-[#69bfe2] flex items-center justify-center"><i data-lucide="bell-ring" class="w-4 h-4"></i></div>
-                            <div>
-                                <span class="block text-sm font-bold text-[#633907]">תזכורת היעדרות (מעל 3 ימים)</span>
-                                <span class="block text-[10px] text-[#633907]/70">הודעה אישית + אימון ברדיוס 15 ק״מ</span>
-                            </div>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-[#69bfe2] text-white text-xs font-bold">הפעל</span>
                     </button>
                 </div>
 
@@ -1175,7 +1199,20 @@
 
         const ADMIN_EMAILS = ['b1324657@mail.sapir.ac.il', 'chenha2@mail.sapir.ac.il'];
         const LANGUAGES = ['עברית', 'ערבית', 'רוסית', 'אנגלית'];
-        const USER_CURRENT_COORDS = { lat: 31.2529, lng: 34.7915 };
+        const CITY_COORDS = {
+            'באר שבע': { lat: 31.2529, lng: 34.7915 },
+            'תל אביב - יפו': { lat: 32.0853, lng: 34.7818 },
+            'ירושלים': { lat: 31.7683, lng: 35.2137 },
+            'חיפה': { lat: 32.7940, lng: 34.9896 },
+            'ראשון לציון': { lat: 31.9730, lng: 34.7925 },
+            'אשדוד': { lat: 31.8044, lng: 34.6553 },
+            'נתניה': { lat: 32.3215, lng: 34.8532 },
+            'רחובות': { lat: 31.8928, lng: 34.8113 },
+            'מודיעין': { lat: 31.8903, lng: 35.0104 },
+            'רמת הנגב': { lat: 31.0167, lng: 34.7667 },
+            'אילת': { lat: 29.5577, lng: 34.9519 }
+        };
+        let USER_CURRENT_COORDS = { lat: 31.2529, lng: 34.7915 };
 
         // מאגר הודעות תזכורת למשתמש שלא התחבר מעל 3 ימים
         const INACTIVITY_REMINDER_TEMPLATES = [
@@ -1209,6 +1246,7 @@
             name: 'נועה כהן',
             gender: 'אישה',
             contact: '050-1234567',
+            city: 'באר שבע',
             zone: 'פארק הסופרים',
             bio: 'אוהבת ריצות ערב ופילאטיס בפארק',
             avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'
@@ -1374,6 +1412,7 @@
             e.preventDefault();
             const name = document.getElementById('reg-name').value.trim();
             const contact = document.getElementById('reg-contact-input').value.trim();
+            const selectedCity = document.getElementById('reg-city').value || 'באר שבע';
             const stayLogged = document.getElementById('reg-stay-logged').checked;
 
             isAdmin = checkIsAdminEmail(contact);
@@ -1381,13 +1420,35 @@
                 name: name || 'מתאמן/ת',
                 gender: regGender,
                 contact: contact,
+                city: selectedCity,
                 zone: 'פארק הסופרים',
                 bio: 'מוכנ/ה לאימון ספונטני בעיר!',
                 avatar: document.getElementById('reg-avatar-preview').src
             };
+            if (CITY_COORDS[selectedCity]) {
+                USER_CURRENT_COORDS = { ...CITY_COORDS[selectedCity] };
+            }
+            requestDeviceLocationAccess();
             saveSession(stayLogged);
             enterApp();
             showToast(`ברוכ/ה הבא/ה ל-GET AROUND, ${currentUser.name}!`, '🎉');
+        }
+
+        function requestDeviceLocationAccess() {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    USER_CURRENT_COORDS = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude
+                    };
+                },
+                () => {
+                    const fallback = CITY_COORDS[currentUser.city];
+                    if (fallback) USER_CURRENT_COORDS = { ...fallback };
+                },
+                { enableHighAccuracy: true, timeout: 6000 }
+            );
         }
 
         function completeLogin(e) {
@@ -1408,9 +1469,11 @@
         function saveSession(stayLogged) {
             try {
                 if (stayLogged) {
+                    const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem';
                     const sessionData = {
                         user: currentUser,
                         isAdmin: isAdmin,
+                        timeZone: localTimeZone,
                         loggedInAt: Date.now(),
                         lastActiveAt: Date.now(),
                         expiresAt: Date.now() + (365 * 24 * 60 * 60 * 1000)
@@ -1421,12 +1484,64 @@
                 }
             } catch (err) {}
         }
+        function triggerInactivityReminderFlow() {
+            const firstName = (currentUser.name || 'חבר/ה').split(' ')[0];
+            const favSport = getUserFavoriteSport();
+            const tpl = INACTIVITY_REMINDER_TEMPLATES[Math.floor(Math.random() * INACTIVITY_REMINDER_TEMPLATES.length)];
 
-        function updateAnnualPassword(e) {
-            e.preventDefault();
-            document.getElementById('annual-password-modal').classList.add('hidden');
-            saveSession(true);
-            showToast('הסיסמה עודכנה לשנה הקרובה!', '🔐');
+            inactivityStage1Handled = false;
+            if (inactivityFollowupTimer) clearTimeout(inactivityFollowupTimer);
+
+            // שלב 1: התראת הזמנה אוטומטית מותאמת אישית (שם + ענף ספורט אהוב)
+            showPushNotification(
+                `${firstName}, חסר שחקן ל${favSport} 400 מטר ממך!`,
+                `"${tpl.headline}" ${tpl.body}`,
+                '🔥',
+                'map',
+                null,
+                5500
+            );
+
+            // שלב 2: אם לא לחץ על ההתראה הראשונה -> שליחת הודעה אוטומטית עם פרטי אימון ברדיוס עד 15 ק"מ שנכנסת ישר לצ'אט
+            inactivityFollowupTimer = setTimeout(() => {
+                if (inactivityStage1Handled) return;
+                const nearby = workoutsList
+                    .filter(w => !w.isMine && !w.isFull)
+                    .map(w => ({ w, distKm: calcDistanceKm(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng, w.lat, w.lng) }))
+                    .filter(item => item.distKm <= 15)
+                    .sort((a, b) => a.distKm - b.distKm);
+
+                if (nearby.length > 0) {
+                    const closest = nearby[0];
+                    showPushNotification(
+                        `📍 אימון זמין בקרבתך (${closest.distKm} ק״מ) — לחץ לצ׳אט`,
+                        `${closest.w.sport} • רמת ${closest.w.level} • ${closest.w.time} • ${closest.w.location}`,
+                        closest.w.icon,
+                        'chat',
+                        closest.w.id,
+                        7500
+                    );
+                }
+            }, 6500);
+        }
+
+        function checkDeviceInactivityAndNotify() {
+            try {
+                const savedRaw = localStorage.getItem('get_around_session');
+                if (!savedRaw) return;
+                const saved = JSON.parse(savedRaw);
+                if (!saved || !saved.lastActiveAt) return;
+
+                // חישוב הפרש ימים לפי השעון והתאריך המקומי של המכשיר במדינת המשתמש
+                const localNow = new Date();
+                const lastActiveLocal = new Date(saved.lastActiveAt);
+                const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+
+                if (localNow.getTime() - lastActiveLocal.getTime() > threeDaysMs) {
+                    triggerInactivityReminderFlow();
+                    saveSession(true);
+                }
+            } catch (err) {}
         }
 
         function enterApp() {
@@ -1630,6 +1745,17 @@
                 renderMapPins();
             }
             showToast(`מתמקד ב${label}`, '🗺️');
+        }
+
+        function flyToSavedHomeCity() {
+            const savedCity = currentUser.city || 'באר שבע';
+            const coords = CITY_COORDS[savedCity] || USER_CURRENT_COORDS;
+            mapFilters.sport = 'הכל';
+            if (mapInstance) {
+                mapInstance.flyTo([coords.lat, coords.lng], 14, { duration: 0.7 });
+                renderMapPins();
+            }
+            showToast(`התמקדות בעיר הבית השמורה: ${savedCity}`, '🏠');
         }
 
         function filterMapBySearch(query) {
@@ -1981,6 +2107,14 @@
             document.getElementById('profile-display-name').textContent = currentUser.name;
             document.getElementById('profile-display-bio').textContent = currentUser.bio;
             document.getElementById('edit-profile-name').value = currentUser.name;
+            const citySelect = document.getElementById('edit-profile-city');
+            if (citySelect && currentUser.city) {
+                citySelect.value = currentUser.city;
+            }
+            const mapCityLabel = document.getElementById('map-home-city-label');
+            if (mapCityLabel) {
+                mapCityLabel.textContent = currentUser.city || 'באר שבע';
+            }
             document.getElementById('edit-profile-zone').value = currentUser.zone;
             document.getElementById('edit-profile-bio').value = currentUser.bio;
         }
@@ -2003,11 +2137,18 @@
 
         function saveProfileChanges() {
             currentUser.name = document.getElementById('edit-profile-name').value.trim() || currentUser.name;
+            const updatedCity = document.getElementById('edit-profile-city').value;
+            if (updatedCity) {
+                currentUser.city = updatedCity;
+                if (CITY_COORDS[updatedCity]) {
+                    USER_CURRENT_COORDS = { ...CITY_COORDS[updatedCity] };
+                }
+            }
             currentUser.zone = document.getElementById('edit-profile-zone').value.trim() || currentUser.zone;
             currentUser.bio = document.getElementById('edit-profile-bio').value.trim() || currentUser.bio;
             updateProfileUI();
             saveSession(true);
-            showToast('הפרטים האישיים נשמרו בהצלחה', '✅');
+            showToast('הפרטים האישיים ועיר הבית נשמרו בהצלחה', '✅');
         }
 
         function openLogoutConfirmModal() {
@@ -2356,13 +2497,17 @@
                             const wasInactiveOver3Days = saved.lastActiveAt && (Date.now() - saved.lastActiveAt > threeDaysMs);
 
                             currentUser = saved.user;
+                            if (!currentUser.city) currentUser.city = 'באר שבע';
+                            if (CITY_COORDS[currentUser.city]) {
+                                USER_CURRENT_COORDS = { ...CITY_COORDS[currentUser.city] };
+                            }
                             isAdmin = !!saved.isAdmin || checkIsAdminEmail(currentUser.contact);
                             enterApp();
 
                             if (saved.expiresAt && Date.now() > saved.expiresAt) {
                                 document.getElementById('annual-password-modal').classList.remove('hidden');
                             } else if (wasInactiveOver3Days) {
-                                setTimeout(() => triggerInactivityReminderFlow(false), 900);
+                                setTimeout(() => triggerInactivityReminderFlow(), 900);
                             }
 
                             saveSession(true);
@@ -2374,6 +2519,13 @@
                 document.getElementById('screen-splash').classList.add('hidden');
                 document.getElementById('screen-auth').classList.remove('hidden');
             }, 1200);
+
+            // בדיקה אוטומטית ברקע כאשר המשתמש חוזר לאפליקציה בטלפון לפי שעון ותאריך המדינה שלו
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    checkDeviceInactivityAndNotify();
+                }
+            });
         };
     </script>
 </body>
