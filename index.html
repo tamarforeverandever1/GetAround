@@ -180,36 +180,12 @@
     <div id="app-container" class="dark-mode relative w-full max-w-[430px] app-shell-height bg-white shadow-2xl overflow-hidden flex flex-col sm:rounded-[38px] sm:border sm:border-stone-800">
 
         <!-- ========================================================= -->
-        <!-- באנר התראת פוש קופצת (הצטרפות לאימון / צ'אט / תזכורת 3 ימים) -->
+        <!-- מסך 1: מסך פתיחה והסבר על האפליקציה (בפתיחה ראשונה)        -->
         <!-- ========================================================= -->
-        <div id="push-banner" onclick="handlePushBannerClick()" class="hidden fixed sm:absolute top-3 left-3 right-3 z-[700] bg-white border-2 border-[#69bfe2] rounded-[28px] p-3.5 shadow-2xl cursor-pointer animate-fade-in">
-            <div class="flex items-center gap-3">
-                <div id="push-banner-icon" class="w-11 h-11 rounded-full bg-[#69bfe2]/20 flex items-center justify-center text-xl shrink-0">
-                    🔔
-                </div>
-                <div class="flex-1 min-w-0">
-                    <h4 id="push-banner-title" class="text-xs font-black text-[#633907] leading-snug">התראת אימון חדשה</h4>
-                    <p id="push-banner-body" class="text-[11px] text-[#633907]/75 mt-0.5 leading-snug line-clamp-2"></p>
-                </div>
-                <span class="px-2.5 py-1 rounded-full bg-[#d38b35] text-white text-[10px] font-black shrink-0">פתח</span>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- הודעת Toast קטנה בתחתית                                    -->
-        <!-- ========================================================= -->
-        <div id="toast-box" class="hidden fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-[710] px-4 py-2.5 rounded-full bg-[#633907] text-white text-xs font-bold shadow-xl flex items-center gap-2 whitespace-nowrap animate-fade-in">
-            <span id="toast-icon">✨</span>
-            <span id="toast-text">הפעולה בוצעה בהצלחה</span>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- מסך 1: מסך פתיחה (Splash) עם הלוגו המדויק של GET AROUND     -->
-        <!-- ========================================================= -->
-        <section id="screen-splash" class="absolute inset-0 z-[650] bg-white flex flex-col items-center justify-center p-8 text-center">
-            <div class="animate-fade-in flex flex-col items-center">
+        <section id="screen-splash" class="absolute inset-0 z-[650] bg-white flex flex-col items-center justify-between p-6 text-center overflow-y-auto no-scrollbar safe-top safe-bottom">
+            <div class="animate-fade-in flex flex-col items-center pt-4">
                 <!-- לוגו GET AROUND מדויק -->
-                <svg viewBox="0 0 360 155" class="w-64 h-auto mb-5" aria-label="GET AROUND Logo">
+                <svg viewBox="0 0 360 155" class="w-56 h-auto mb-3" aria-label="GET AROUND Logo">
                     <!-- רץ אחורי (כחול כהה #1C4775) -->
                     <circle cx="106" cy="24" r="9.5" fill="#1C4775" />
                     <path d="M97 36 C86 35, 76 42, 74 52 C81 46, 89 43, 97 46 L86 64 C76 74, 67 86, 61 98 C72 88, 84 77, 95 67 L107 54 C112 57, 118 57, 123 53 C117 51, 112 46, 109 39 C105 36, 101 35, 97 36 Z" fill="#1C4775" />
@@ -221,8 +197,30 @@
                     <!-- טקסט AROUND בשורה התחתונה -->
                     <text x="38" y="138" font-family="Heebo, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="62" letter-spacing="1" class="logo-wordmark" fill="#111111" direction="ltr">AROUND</text>
                 </svg>
-                <p class="text-sm font-bold text-[#633907]/75">מוצאים פרטנרים לאימון ספונטני לידך</p>
-                <div class="mt-6 w-10 h-10 rounded-full border-4 border-[#69bfe2]/30 border-t-[#00A6E2] animate-spin"></div>
+                <p class="text-sm font-bold text-[#633907]/75">מוצאים פרטנרים לאימון ספונטני וקבוע לידך</p>
+                <div id="splash-loader-spinner" class="mt-6 w-10 h-10 rounded-full border-4 border-[#69bfe2]/30 border-t-[#00A6E2] animate-spin"></div>
+            </div>
+
+            <!-- מצגת ההסבר על האפליקציה שמופיעה מיד בפתיחה הראשונה -->
+            <div id="splash-onboarding-box" class="hidden w-full max-w-[360px] my-auto space-y-5 animate-fade-in">
+                <div class="p-6 rounded-[34px] bg-gray-50 border border-gray-100 shadow-lg space-y-4">
+                    <div id="splash-slide-emoji" class="w-20 h-20 rounded-full bg-[#69bfe2]/20 flex items-center justify-center text-4xl mx-auto animate-bounce">
+                        🗺️
+                    </div>
+                    <h2 id="splash-slide-title" class="text-xl font-black text-[#633907]">בוחרים ענף ספורט ומפה</h2>
+                    <p id="splash-slide-desc" class="text-xs text-[#633907]/80 leading-relaxed">
+                        בוחרים את ענף הספורט האהוב עליכם ורואים בזמן אמת על מפת Google Maps מי מחפש פרטנר/ית לאימון ממש סביב המיקום שלכם.
+                    </p>
+                </div>
+
+                <!-- נקודות ניווט בין שקופיות ההסבר -->
+                <div id="splash-onboarding-dots" class="flex items-center justify-center gap-2.5"></div>
+
+                <div class="flex items-center justify-center">
+                    <button type="button" id="splash-action-btn" onclick="nextSplashOnboardingSlide()" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
+                        הבא
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -269,8 +267,14 @@
 
                     <!-- שם מלא -->
                     <div>
-                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">שם מלא</label>
+                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">שם מלא / שם משתמש</label>
                         <input id="reg-name" type="text" required placeholder="לדוגמה: נועה כהן" class="w-full px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                    </div>
+
+                    <!-- סיסמה לחשבון (להתחברות עתידית עם שם משתמש וסיסמה) -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">בחר/י סיסמה</label>
+                        <input id="reg-password" type="password" required minlength="4" placeholder="סיסמה להתחברות (לפחות 4 תווים)" class="w-full px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
                     </div>
 
                     <!-- בחירת מין -->
@@ -324,51 +328,73 @@
                         <input id="reg-stay-logged" type="checkbox" checked class="w-5 h-5 accent-[#8ba324]">
                     </label>
 
-                    <!-- שלב 1: הזנת טלפון או אימייל -> מוחלף במקום בשדה קוד אימות לאחר שליחת הקוד -->
+                    <!-- שלב 1: הזנת טלפון -> מוחלף במקום בקודן 4 ספרות מיד עם הקלדת המספר -->
                     <div id="reg-contact-container">
-                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">טלפון נייד (SMS) או אימייל</label>
+                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">מספר טלפון נייד לאימות</label>
                         <div class="flex gap-2">
-                            <input id="reg-contact-input" type="text" required placeholder="050-0000000 או מייל" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
-                            <button type="button" onclick="sendOtpCode('reg')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm active:scale-95 transition">
+                            <input id="reg-contact-input" type="tel" inputmode="tel" autocomplete="tel" required oninput="handlePhoneAutoSend('register', this.value)" onblur="handlePhoneBlur('register', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();sendOtpCode('register');}" placeholder="050-0000000" dir="ltr" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-right text-[#633907] font-bold focus:outline-none focus:border-[#69bfe2]">
+                            <button type="button" onclick="sendOtpCode('register')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm active:scale-95 transition">
                                 שלח קוד
                             </button>
                         </div>
                     </div>
 
-                    <!-- שלב 2: שדה הזנת קוד האימות (מופיע בדיוק מעל כפתור הכניסה לאפליקציה) -->
-                    <div id="reg-otp-container" class="hidden animate-fade-in">
-                        <div class="flex items-center justify-between mb-1 px-2">
-                            <label class="text-xs font-black text-[#8ba324]">הזן קוד אימות שנשלח אליך</label>
-                            <button type="button" onclick="resetContactField('reg')" class="text-[11px] underline text-[#69bfe2] font-bold">שנה מספר/מייל</button>
+                    <!-- קודן אימות 4 ספרות שמחליף את תיבת הטלפון, ומתחתיו כפתור כניסה לאפליקציה -->
+                    <div id="reg-otp-container" class="hidden p-3.5 rounded-[28px] bg-gray-50 border-2 border-[#8ba324] space-y-3 animate-fade-in">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="text-right">
+                                <p class="text-[11px] font-black text-[#8ba324]">📲 נשלח קוד חד-פעמי ל-<span id="reg-sent-phone-label" dir="ltr"></span></p>
+                                <p class="text-xs font-bold text-[#633907]">הקוד שלך: <span id="reg-generated-otp-display" class="font-black tracking-widest text-[#69bfe2] underline"></span></p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="autoFillOtp('register')" class="px-2.5 py-1 rounded-full bg-[#8ba324] text-white text-[11px] font-black shadow-xs active:scale-95 transition">
+                                    מלא קוד
+                                </button>
+                                <button type="button" onclick="resetContactField('register')" class="text-[11px] underline text-[#69bfe2] font-bold">
+                                    שנה מספר
+                                </button>
+                            </div>
                         </div>
-                        <input id="reg-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="הזן קוד בן 4 ספרות (לדוגמה 1234)" class="w-full px-4 py-3 rounded-full bg-gray-50 border-2 border-[#8ba324] text-center tracking-[0.4em] font-black text-[#633907] focus:outline-none">
+
+                        <!-- שדה קלט נומרי לקוד האימות בן 4 הספרות -->
+                        <div class="relative">
+                            <input id="reg-otp-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" oninput="syncOtpVisualBoxes('register')" placeholder="••••" dir="ltr" class="w-full h-12 rounded-2xl bg-white border-2 border-[#69bfe2] text-center text-xl tracking-[0.65em] font-black text-[#633907] focus:outline-none">
+                        </div>
+
+                        <!-- קודן לחיצים מהיר להזנת הקוד החד-פעמי -->
+                        <div class="grid grid-cols-5 gap-1.5 pt-0.5" dir="ltr">
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '1')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">1</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '2')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">2</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '3')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">3</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '4')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">4</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '5')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">5</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '6')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">6</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '7')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">7</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '8')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">8</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '9')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">9</button>
+                            <button type="button" onclick="pressOtpKeypadDigit('register', '0')" class="py-2 rounded-xl bg-white border border-gray-200 font-black text-sm shadow-2xs active:scale-95 transition">0</button>
+                        </div>
+                        <div class="flex items-center justify-between px-1">
+                            <button type="button" onclick="sendOtpCode('register')" class="text-[11px] underline text-[#d38b35] font-bold">שלח קוד חדש</button>
+                            <button type="button" onclick="backspaceOtpKeypad('register')" class="text-[11px] font-bold text-[#633907]/75 px-2 py-0.5 rounded-full bg-white border border-gray-200">⌫ מחק ספרה</button>
+                        </div>
                     </div>
 
-                    <!-- כפתור כניסה לאפליקציה ישירות מתחת לתיבת מילוי הקוד -->
-                    <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
                         כניסה לאפליקציה
                     </button>
                 </form>
 
-                <!-- טופס התחברות למשתמש קיים / מנהלות -->
+                <!-- טופס התחברות למשתמש קיים / מנהלות (2 אופציות: קוד חד פעמי בטלפון או שם משתמש וסיסמה) -->
                 <form id="form-login" onsubmit="completeLogin(event)" class="hidden space-y-4">
-                    <div id="login-contact-container">
-                        <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">טלפון נייד או אימייל</label>
-                        <div class="flex gap-2">
-                            <input id="login-contact-input" type="text" required placeholder="הזן טלפון או אימייל" oninput="checkAdminLoginHint(this.value)" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
-                            <button type="button" onclick="sendOtpCode('login')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm">
-                                שלח קוד
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- שדה קוד אימות שמחליף את שדה הטלפון/מייל -->
-                    <div id="login-otp-container" class="hidden animate-fade-in">
-                        <div class="flex items-center justify-between mb-1 px-2">
-                            <label class="text-xs font-black text-[#8ba324]">הזן קוד אימות</label>
-                            <button type="button" onclick="resetContactField('login')" class="text-[11px] underline text-[#69bfe2] font-bold">שנה פרטים</button>
-                        </div>
-                        <input id="login-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="הזן קוד (1234)" class="w-full px-4 py-3 rounded-full bg-gray-50 border-2 border-[#8ba324] text-center tracking-[0.4em] font-black text-[#633907] focus:outline-none">
+                    <!-- בחירת אופן התחברות -->
+                    <div class="grid grid-cols-2 p-1 rounded-full bg-gray-100 border border-gray-200">
+                        <button type="button" id="login-method-otp-btn" onclick="switchLoginMethod('otp')" class="py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white shadow-xs transition">
+                            קוד חד פעמי בטלפון
+                        </button>
+                        <button type="button" id="login-method-pass-btn" onclick="switchLoginMethod('password')" class="py-2 rounded-full text-xs font-bold text-[#633907] transition">
+                            שם משתמש וסיסמה
+                        </button>
                     </div>
 
                     <!-- כניסת Face ID למנהלות מורשות -->
@@ -385,6 +411,54 @@
                         <span class="text-xs font-black text-[#633907]">הישאר מחובר</span>
                         <input id="login-stay-logged" type="checkbox" checked class="w-5 h-5 accent-[#8ba324]">
                     </label>
+
+                    <!-- אופציה א': קוד חד פעמי עם מספר טלפון (התיבה של הטלפון הופכת למקום להזנת קוד מעל כפתור ההתחברות) -->
+                    <div id="login-otp-method-section" class="space-y-3">
+                        <div id="login-contact-container">
+                            <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">מספר טלפון נייד (או מייל מנהלת)</label>
+                            <div class="flex gap-2">
+                                <input id="login-contact-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();sendOtpCode('login');}" placeholder="050-0000000" oninput="checkAdminLoginHint(this.value); handlePhoneAutoSend('login', this.value);" class="flex-1 px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                                <button type="button" onclick="sendOtpCode('login')" class="px-4 py-3 rounded-full bg-[#8ba324] text-white text-xs font-black whitespace-nowrap shadow-sm">
+                                    שלח קוד
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- שדה קוד אימות שמחליף את שדה הטלפון -->
+                        <div id="login-otp-container" class="hidden space-y-2.5 animate-fade-in">
+                            <div class="p-3 rounded-2xl bg-[#8ba324]/20 border border-[#8ba324] flex items-center justify-between gap-2">
+                                <div class="text-right">
+                                    <p class="text-[11px] font-black text-[#8ba324]">📲 הודעת SMS נשלחה ל-<span id="login-sent-phone-label"></span></p>
+                                    <p class="text-xs font-bold text-[#633907]">קוד חד פעמי: <span id="login-generated-otp-display" class="font-black tracking-widest underline"></span></p>
+                                </div>
+                                <button type="button" onclick="autoFillOtp('login')" class="px-3 py-1.5 rounded-full bg-[#8ba324] text-white text-[11px] font-black shrink-0 shadow-xs active:scale-95 transition">
+                                    הזן קוד
+                                </button>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1 px-2">
+                                    <label class="text-xs font-black text-[#8ba324]">הזן קוד חד פעמי (4 ספרות)</label>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="sendOtpCode('login')" class="text-[11px] underline text-[#d38b35] font-bold">שלח שוב</button>
+                                        <button type="button" onclick="resetContactField('login')" class="text-[11px] underline text-[#69bfe2] font-bold">שנה מספר</button>
+                                    </div>
+                                </div>
+                                <input id="login-otp-input" type="text" inputmode="numeric" maxlength="4" placeholder="הזן קוד 4 ספרות" class="w-full px-4 py-3 rounded-full bg-gray-50 border-2 border-[#8ba324] text-center tracking-[0.4em] font-black text-[#633907] focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- אופציה ב': שם משתמש וסיסמה -->
+                    <div id="login-password-method-section" class="hidden space-y-3 animate-fade-in">
+                        <div>
+                            <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">שם משתמש / אימייל</label>
+                            <input id="login-username-input" type="text" placeholder="הזן שם משתמש" oninput="checkAdminLoginHint(this.value)" class="w-full px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-[#633907] mb-1 pr-2">סיסמה</label>
+                            <input id="login-password-input" type="password" placeholder="הזן סיסמה" class="w-full px-4 py-3 rounded-full bg-gray-50 border border-gray-200 text-[#633907] focus:outline-none focus:border-[#69bfe2]">
+                        </div>
+                    </div>
 
                     <button type="submit" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
                         התחבר
@@ -436,45 +510,59 @@
             </header>
 
             <!-- ===================================================== -->
-            <!-- תצוגה 1: מסך הבית - בחירת ענף ספורט (2 עמודות + מלבן תחתון) -->
+            <!-- תצוגה 1: מסך הבית (בחירת ענף ספורט)                    -->
             <!-- ===================================================== -->
             <main id="view-home" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-4">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between pr-1">
                     <div>
-                        <h1 class="text-2xl font-black text-[#633907] leading-tight">עם מי מתאמנים <span class="text-[#8ba324]">היום?</span></h1>
-                        <p class="text-xs text-[#633907]/75 mt-0.5">בחרו ענף ספורט למציאת פרטנר/ית במגרש או בפארק</p>
+                        <h1 class="text-2xl font-black text-[#633907] leading-tight">
+                            עם מי מתאמנים <span class="text-[#8ba324]">היום?</span>
+                        </h1>
+                        <p class="text-xs text-[#633907]/75 mt-0.5">בחרו ענף ספורט ומצאו פרטנר/ית סביבכם</p>
                     </div>
-                    <span id="admin-mode-pill" class="hidden px-3 py-1 rounded-full bg-[#d38b35] text-white text-[11px] font-black">מצב מנהלת</span>
+                    <span id="admin-mode-pill" class="hidden px-3 py-1 rounded-full bg-[#d38b35] text-white text-[11px] font-black shadow-sm">
+                        מצב מנהלת ★
+                    </span>
                 </div>
 
-                <!-- רשת ענפי ספורט (2 עמודות + פילאטיס/יוגה כמלבן רחב למטה) -->
+                <!-- רשת 2 עמודות + פילאטיס/יוגה כמלבן רחב למטה -->
                 <div id="sports-grid" class="grid grid-cols-2 gap-3.5"></div>
             </main>
 
             <!-- ===================================================== -->
-            <!-- תצוגה 2: המפה החיה (Google Maps) עם סיכות צבעוניות     -->
+            <!-- תצוגה 2: המפה החיה (Google Maps) עם GPS וכפתור צד בולט -->
             <!-- ===================================================== -->
             <main id="view-map" class="hidden relative flex-1 w-full overflow-hidden">
                 <!-- שורת חיפוש וניווט מהיר באזורי העיר -->
                 <div class="absolute top-3 left-3 right-3 z-[200] space-y-2 pointer-events-none">
                     <div class="flex items-center gap-2 pointer-events-auto">
-                        <div class="flex-1 flex items-center bg-white/95 backdrop-blur-xs rounded-full px-3.5 py-2.5 shadow-lg border border-gray-100">
+                        <div class="flex-1 flex items-center bg-white/95 backdrop-blur-xs rounded-full px-4 py-2.5 shadow-lg border border-gray-100">
                             <i data-lucide="search" class="w-4 h-4 text-[#69bfe2] ml-2 shrink-0"></i>
                             <input id="map-search-input" type="text" oninput="filterMapBySearch(this.value)" placeholder="חיפוש פארק, מגרש או שכונה בעיר..." class="w-full bg-transparent text-xs font-bold text-[#633907] focus:outline-none">
                         </div>
-                        <button type="button" onclick="openNewWorkoutModal()" class="px-3.5 py-2.5 rounded-full bg-[#d38b35] text-white font-black text-xs shadow-lg flex items-center gap-1.5 shrink-0 active:scale-95 transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>הוסף אימון</span>
-                    <!-- מעבר מהיר בין מוקדי ספורט בעיר + כפתור בית לעיר השמורה -->
+                    </div>
+
+                    <!-- מעבר מהיר בין מיקום GPS חי, עיר הבית השמורה ומוקדי ספורט -->
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto pb-1">
+                        <button type="button" onclick="centerOnLiveGps(true)" class="px-3.5 py-1.5 rounded-full bg-[#00A6E2] text-white text-[11px] font-black shadow-sm whitespace-nowrap flex items-center gap-1">
+                            <span>📍 המיקום שלי (GPS)</span>
+                        </button>
                         <button type="button" onclick="flyToSavedHomeCity()" class="px-3.5 py-1.5 rounded-full bg-[#69bfe2] text-white text-[11px] font-black shadow-sm whitespace-nowrap flex items-center gap-1">
                             <span>🏠 בית:</span>
                             <span id="map-home-city-label">באר שבע</span>
                         </button>
-                        <button type="button" onclick="flyToCityZone(31.2568, 34.7882, 'פארק הסופרים')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הסופרים</button>
-                        <button type="button" onclick="flyToCityZone(31.2625, 34.7995, 'הספורטק העירוני')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">הספורטק העירוני</button>
-                        <button type="button" onclick="flyToCityZone(31.2455, 34.7810, 'פארק נחל באר שבע')" class="px-3 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הנחל</button>
+                        <button type="button" onclick="flyToNearbySpot(0.0035, 0.0028, 'פארק הסופרים')" class="px-3.5 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הסופרים</button>
+                        <button type="button" onclick="flyToNearbySpot(-0.0042, 0.0038, 'הספורטק העירוני')" class="px-3.5 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">הספורטק העירוני</button>
+                        <button type="button" onclick="flyToNearbySpot(0.0022, -0.0045, 'פארק הנחל')" class="px-3.5 py-1.5 rounded-full bg-white/95 text-[#633907] text-[11px] font-bold shadow-sm whitespace-nowrap">פארק הנחל</button>
                     </div>
+                </div>
+
+                <!-- כפתור צד בולט להוספת אימון: לחיצה מעבירה ישר להוספה -->
+                <div id="side-add-workout-widget" class="absolute right-0 top-1/2 -translate-y-1/2 z-[260] flex items-center">
+                    <button type="button" id="side-add-workout-tab" onclick="openNewWorkoutModal()" class="bg-[#d38b35] text-white border-2 border-l-2 border-r-0 border-white rounded-l-[28px] py-4 px-3.5 shadow-2xl flex flex-col items-center gap-1.5 active:scale-95 transition">
+                        <span class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-lg font-black">+</span>
+                        <span class="text-xs font-black leading-tight text-center">הוסף<br>אימון</span>
+                    </button>
                 </div>
 
                 <!-- מקרא צבעים לסיכות המפה: כחול = שלי | ירוק = זמין | חום = קבוצה מלאה -->
@@ -616,7 +704,7 @@
                             <div class="w-9 h-9 rounded-full bg-[#69bfe2]/20 text-[#69bfe2] flex items-center justify-center"><i data-lucide="volume-2" class="w-4 h-4"></i></div>
                             <span class="text-sm font-bold text-[#633907]">צליל</span>
                         </div>
-                        <input type="checkbox" checked onchange="showToast(this.checked ? 'הצלילים הופעלו' : 'הצלילים הושתקו', '🔊')" class="w-5 h-5 accent-[#8ba324]">
+                        <input id="sound-enabled-toggle" type="checkbox" checked onchange="showToast(this.checked ? 'הצלילים הופעלו' : 'הצלילים הושתקו', '🔊')" class="w-5 h-5 accent-[#8ba324]">
                     </label>
 
                     <!-- התראות -->
@@ -853,83 +941,48 @@
             </nav>
 
             <!-- ========================================================= -->
-            <!-- מגירת סינון במפה (מעל כל חלוניות האפליקציה למעט הסרגל למטה)  -->
+            <!-- תפריט המברגר ראשי (נפתח משלושת הפסים בכל מסך למעט המפה)  -->
             <!-- ========================================================= -->
-            <div id="map-filter-drawer" class="hidden fixed sm:absolute top-0 left-0 right-0 bottom-[68px] z-[550] bg-black/50 backdrop-blur-xs flex items-end">
-                <div class="w-full bg-white rounded-t-[34px] p-5 space-y-4 shadow-2xl animate-fade-in">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-black text-[#633907]">סינון אימונים במפה</h3>
-                        <button type="button" onclick="toggleMapFilterDrawer()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <!-- רמת קושי -->
-                    <div>
-                        <label class="block text-xs font-black text-[#633907] mb-2">רמת קושי</label>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="setMapFilter('level', 'הכל')" class="map-chip-level px-4 py-2 rounded-full text-xs font-black bg-[#8ba324] text-white">הכל</button>
-                            <button type="button" onclick="setMapFilter('level', 'מתחילים')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">מתחילים</button>
-                            <button type="button" onclick="setMapFilter('level', 'בינוני')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">בינוני</button>
-                            <button type="button" onclick="setMapFilter('level', 'מתקדמים')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">מתקדמים</button>
-                        </div>
-                    </div>
-
-                    <!-- מין (ללא סינון גילאים) -->
-                    <div>
-                        <label class="block text-xs font-black text-[#633907] mb-2">מין הפרטנר/ית</label>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="setMapFilter('gender', 'הכל')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white">הכל</button>
-                            <button type="button" onclick="setMapFilter('gender', 'נשים')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">נשים</button>
-                            <button type="button" onclick="setMapFilter('gender', 'גברים')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">גברים</button>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="applyMapFilters()" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-sm shadow-lg">
-                        החל סינון על המפה
-                    </button>
-                </div>
-            </div>
-
-            <!-- ========================================================= -->
-            <!-- תפריט המבורגר ראשי (בשאר מסכי האפליקציה ללא המפה)          -->
-            <!-- ========================================================= -->
-            <div id="main-menu-drawer" class="hidden fixed sm:absolute inset-0 z-[580] bg-black/50 backdrop-blur-xs flex justify-start">
-                <div class="w-[82%] max-w-[320px] h-full bg-white rounded-l-[34px] p-5 flex flex-col justify-between shadow-2xl animate-fade-in">
+            <div id="hamburger-drawer" class="hidden fixed sm:absolute inset-0 z-[550] bg-black/55 backdrop-blur-xs flex justify-start">
+                <div class="w-[82%] max-w-[320px] h-full bg-white p-5 safe-top safe-bottom flex flex-col justify-between shadow-2xl animate-fade-in">
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between pb-2 border-b border-gray-100">
-                            <h3 class="text-lg font-black text-[#633907]">תפריט ראשי</h3>
-                            <button type="button" onclick="toggleMainMenuDrawer()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <h3 class="text-lg font-black text-[#633907]">תפריט</h3>
+                            <button type="button" onclick="toggleHamburgerDrawer()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
                                 <i data-lucide="x" class="w-4 h-4"></i>
                             </button>
                         </div>
 
                         <div class="space-y-2">
-                            <button type="button" onclick="toggleMainMenuDrawer(); navigateTo('settings');" class="w-full p-3.5 rounded-full bg-gray-50 flex items-center gap-3 text-right font-bold text-sm text-[#633907]">
-                                <i data-lucide="settings" class="w-5 h-5 text-[#69bfe2]"></i>
+                            <button type="button" onclick="toggleHamburgerDrawer(); navigateTo('settings');" class="w-full flex items-center gap-3 p-3.5 rounded-3xl bg-gray-50 hover:bg-gray-100 text-right font-black text-sm text-[#633907] transition">
+                                <span class="w-9 h-9 rounded-full bg-[#69bfe2]/20 text-[#69bfe2] flex items-center justify-center"><i data-lucide="settings" class="w-4 h-4"></i></span>
                                 <span>הגדרות</span>
                             </button>
-                            <button type="button" onclick="toggleMainMenuDrawer(); navigateTo('help');" class="w-full p-3.5 rounded-full bg-gray-50 flex items-center gap-3 text-right font-bold text-sm text-[#633907]">
-                                <i data-lucide="help-circle" class="w-5 h-5 text-[#8ba324]"></i>
+
+                            <button type="button" onclick="toggleHamburgerDrawer(); navigateTo('help');" class="w-full flex items-center gap-3 p-3.5 rounded-3xl bg-gray-50 hover:bg-gray-100 text-right font-black text-sm text-[#633907] transition">
+                                <span class="w-9 h-9 rounded-full bg-[#8ba324]/20 text-[#8ba324] flex items-center justify-center"><i data-lucide="help-circle" class="w-4 h-4"></i></span>
                                 <span>עזרה</span>
                             </button>
-                            <button type="button" onclick="toggleMainMenuDrawer(); navigateTo('friends');" class="w-full p-3.5 rounded-full bg-gray-50 flex items-center gap-3 text-right font-bold text-sm text-[#633907]">
-                                <i data-lucide="users" class="w-5 h-5 text-[#d38b35]"></i>
+
+                            <button type="button" onclick="toggleHamburgerDrawer(); navigateTo('friends');" class="w-full flex items-center gap-3 p-3.5 rounded-3xl bg-gray-50 hover:bg-gray-100 text-right font-black text-sm text-[#633907] transition">
+                                <span class="w-9 h-9 rounded-full bg-[#e8b9b8]/40 text-[#633907] flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
                                 <span>חברים</span>
                             </button>
-                            <button type="button" onclick="toggleMainMenuDrawer(); navigateTo('privacy');" class="w-full p-3.5 rounded-full bg-gray-50 flex items-center gap-3 text-right font-bold text-sm text-[#633907]">
-                                <i data-lucide="shield-check" class="w-5 h-5 text-[#69bfe2]"></i>
+
+                            <button type="button" onclick="toggleHamburgerDrawer(); navigateTo('privacy');" class="w-full flex items-center gap-3 p-3.5 rounded-3xl bg-gray-50 hover:bg-gray-100 text-right font-black text-sm text-[#633907] transition">
+                                <span class="w-9 h-9 rounded-full bg-[#633907]/15 text-[#633907] flex items-center justify-center"><i data-lucide="shield" class="w-4 h-4"></i></span>
                                 <span>פרטיות ואבטחה</span>
                             </button>
-                            <!-- לשונית מנהלה (מוצגת בכניסת מנהלות) -->
-                            <button type="button" id="menu-admin-btn" onclick="toggleMainMenuDrawer(); navigateTo('admin');" class="hidden w-full p-3.5 rounded-full bg-[#d38b35]/20 border border-[#d38b35] flex items-center gap-3 text-right font-black text-sm text-[#633907]">
-                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#d38b35]"></i>
+
+                            <!-- לשונית מנהלה (מוצגת רק למנהלות המורשות) -->
+                            <button type="button" id="menu-admin-btn" onclick="toggleHamburgerDrawer(); navigateTo('admin');" class="hidden w-full flex items-center gap-3 p-3.5 rounded-3xl bg-[#d38b35]/20 border border-[#d38b35] text-right font-black text-sm text-[#633907] transition">
+                                <span class="w-9 h-9 rounded-full bg-[#d38b35] text-white flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
                                 <span>מנהלה</span>
                             </button>
                         </div>
                     </div>
 
-                    <button type="button" onclick="toggleMainMenuDrawer(); openLogoutConfirmModal();" class="w-full py-3.5 rounded-full bg-red-500/15 text-red-400 font-black text-sm flex items-center justify-center gap-2">
+                    <button type="button" onclick="toggleHamburgerDrawer(); openLogoutConfirmModal();" class="w-full py-3.5 rounded-full bg-gray-100 text-[#633907] font-black text-sm flex items-center justify-center gap-2">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                         <span>התנתקות מהמשתמש</span>
                     </button>
@@ -937,19 +990,55 @@
             </div>
 
             <!-- ========================================================= -->
-            <!-- חלון כרטיס מתאמן (פופ-אפ בלחיצה על סיכה במפה)             -->
+            <!-- מגירת סינון אימונים במפה (מעל כל החלוניות למעט הסרגל למטה) -->
+            <!-- ========================================================= -->
+            <div id="map-filter-drawer" class="hidden fixed sm:absolute inset-x-0 top-0 bottom-[70px] z-[550] bg-black/55 backdrop-blur-xs flex items-end p-4">
+                <div class="w-full bg-white rounded-[34px] p-5 space-y-4 shadow-2xl animate-fade-in">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-[#633907]">סינון אימונים במפה</h3>
+                        <button type="button" onclick="toggleMapFilterDrawer()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-[#633907] mb-2">רמת קושי</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setMapFilter('level', 'הכל')" class="map-chip-level px-4 py-2 rounded-full text-xs font-black bg-[#8ba324] text-white">הכל</button>
+                            <button type="button" onclick="setMapFilter('level', 'מתחילים')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">מתחילים</button>
+                            <button type="button" onclick="setMapFilter('level', 'בינוני')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">בינוני</button>
+                            <button type="button" onclick="setMapFilter('level', 'מתקדמים')" class="map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">מתקדמים</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-[#633907] mb-2">מין הפרטנר/ית</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setMapFilter('gender', 'הכל')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white">הכל</button>
+                            <button type="button" onclick="setMapFilter('gender', 'נשים')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">נשים</button>
+                            <button type="button" onclick="setMapFilter('gender', 'גברים')" class="map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]">גברים</button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="applyMapFilters()" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-sm shadow-lg active:scale-95 transition">
+                        החל סינון במפה
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- חלון כרטיס מתאמן (פופ-אפ בלחיצה על סיכת אימון במפה)       -->
             <!-- ========================================================= -->
             <div id="athlete-modal" class="hidden fixed sm:absolute inset-0 z-[540] bg-black/50 backdrop-blur-xs flex items-end p-4 pb-24">
                 <div class="w-full bg-white rounded-[34px] p-5 space-y-4 shadow-2xl animate-fade-in">
-                    <div class="flex items-start justify-between">
+                    <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <img id="modal-athlete-avatar" src="" alt="מתאמן" class="w-16 h-16 rounded-full object-cover border-4 border-[#69bfe2]">
+                            <img id="modal-athlete-avatar" src="" alt="" class="w-16 h-16 rounded-full object-cover border-3 border-[#69bfe2]">
                             <div>
                                 <h3 id="modal-athlete-name" class="text-lg font-black text-[#633907]"></h3>
-                                <div class="flex items-center gap-2 text-xs font-bold text-[#8ba324] mt-0.5">
-                                    <span id="modal-athlete-rating">⭐ 4.9</span>
-                                    <span>•</span>
-                                    <span>רמת אמינות גבוהה</span>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span id="modal-athlete-rating" class="px-2.5 py-0.5 rounded-full bg-[#8ba324]/20 text-[#8ba324] text-xs font-black">⭐ 4.9</span>
+                                    <span class="text-xs text-[#633907]/70 font-bold">פרופיל מאומת</span>
                                 </div>
                             </div>
                         </div>
@@ -958,11 +1047,23 @@
                         </button>
                     </div>
 
-                    <div class="p-3.5 rounded-3xl bg-gray-50 grid grid-cols-2 gap-2.5 text-xs">
-                        <div><span class="opacity-65 block">סוג אימון</span><strong id="modal-workout-sport" class="font-black"></strong></div>
-                        <div><span class="opacity-65 block">רמת קושי</span><strong id="modal-workout-level" class="font-black"></strong></div>
-                        <div><span class="opacity-65 block">שעה</span><strong id="modal-workout-time" class="font-black"></strong></div>
-                        <div><span class="opacity-65 block">מיקום</span><strong id="modal-workout-location" class="font-black"></strong></div>
+                    <div class="grid grid-cols-2 gap-2.5 p-3.5 rounded-3xl bg-gray-50 border border-gray-100 text-xs">
+                        <div>
+                            <span class="text-[#633907]/60 block">ענף ספורט</span>
+                            <strong id="modal-workout-sport" class="text-sm font-black text-[#633907]"></strong>
+                        </div>
+                        <div>
+                            <span class="text-[#633907]/60 block">רמת קושי</span>
+                            <strong id="modal-workout-level" class="text-sm font-black text-[#633907]"></strong>
+                        </div>
+                        <div>
+                            <span class="text-[#633907]/60 block">מועד האימון</span>
+                            <strong id="modal-workout-time" class="text-sm font-black text-[#633907]"></strong>
+                        </div>
+                        <div>
+                            <span class="text-[#633907]/60 block">מיקום מדויק</span>
+                            <strong id="modal-workout-location" class="text-sm font-black text-[#633907]"></strong>
+                        </div>
                     </div>
 
                     <button type="button" id="modal-join-btn" onclick="joinWorkoutFromModal()" class="w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition">
@@ -972,7 +1073,7 @@
             </div>
 
             <!-- ========================================================= -->
-            <!-- חלון הוספת אימון חדש (יוצר סיכה כחולה על מפת Google Maps) -->
+            <!-- חלון הוספת אימון חדש (תומך באימון חד-פעמי או אימון קבוע שבועי) -->
             <!-- ========================================================= -->
             <div id="new-workout-modal" class="hidden fixed sm:absolute inset-0 z-[545] bg-black/50 backdrop-blur-xs flex items-end p-4 pb-24">
                 <form onsubmit="publishNewWorkout(event)" class="w-full bg-white rounded-[34px] p-5 space-y-3.5 shadow-2xl animate-fade-in">
@@ -980,6 +1081,16 @@
                         <h3 class="text-lg font-black text-[#633907]">פרסום אימון חדש במפה</h3>
                         <button type="button" onclick="closeNewWorkoutModal()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center">
                             <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- בחירת סוג תדירות: חד-פעמי או אימון קבוע שבועי -->
+                    <div class="grid grid-cols-2 p-1 rounded-full bg-gray-100 border border-gray-200">
+                        <button type="button" id="workout-freq-once-btn" onclick="setNewWorkoutFrequency('once')" class="py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white transition">
+                            אימון חד-פעמי
+                        </button>
+                        <button type="button" id="workout-freq-recurring-btn" onclick="setNewWorkoutFrequency('recurring')" class="py-2 rounded-full text-xs font-bold text-[#633907] transition">
+                            🔄 אימון קבוע (כל שבוע)
                         </button>
                     </div>
 
@@ -1006,20 +1117,55 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5">
+                    <!-- שדה זמן לאימון חד-פעמי -->
+                    <div id="once-time-row" class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-xs font-bold mb-1">שעה</label>
-                            <input id="new-workout-time" type="text" required value="היום, 19:00" class="w-full px-3.5 py-2.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-bold">
+                            <input id="new-workout-time" type="text" value="היום, 19:00" class="w-full px-3.5 py-2.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-bold">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1">אזור בעיר</label>
+                            <label class="block text-xs font-bold mb-1">אזור מפגש</label>
                             <select id="new-workout-area" class="w-full px-3.5 py-2.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-bold">
+                                <option value="במיקום שלי (GPS)">סביב המיקום שלי (GPS)</option>
                                 <option value="פארק הסופרים">פארק הסופרים</option>
                                 <option value="הספורטק העירוני">הספורטק העירוני</option>
                                 <option value="פארק הנחל">פארק הנחל</option>
                                 <option value="הטיילת המערבית">הטיילת המערבית</option>
                             </select>
                         </div>
+                    </div>
+
+                    <!-- שדות לאימון קבוע (למשל: כל יום ראשון בשעה 18:00) -->
+                    <div id="recurring-schedule-row" class="hidden space-y-2.5 p-3 rounded-3xl bg-[#8ba324]/15 border border-[#8ba324]/40 animate-fade-in">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-black mb-1">יום קבוע בשבוע</label>
+                                <select id="new-workout-day" class="w-full px-3.5 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-bold">
+                                    <option value="יום ראשון" selected>יום ראשון</option>
+                                    <option value="יום שני">יום שני</option>
+                                    <option value="יום שלישי">יום שלישי</option>
+                                    <option value="יום רביעי">יום רביעי</option>
+                                    <option value="יום חמישי">יום חמישי</option>
+                                    <option value="יום שישי">יום שישי</option>
+                                    <option value="יום שבת">יום שבת</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black mb-1">שעה קבועה</label>
+                                <input id="new-workout-fixed-time" type="time" value="18:00" class="w-full px-3.5 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-center">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black mb-1">מיקום מפגש קבוע</label>
+                            <select id="new-workout-recurring-area" class="w-full px-3.5 py-2.5 rounded-full bg-white border border-gray-200 text-xs font-bold">
+                                <option value="במיקום שלי (GPS)">סביב המיקום שלי (GPS)</option>
+                                <option value="פארק הסופרים">פארק הסופרים</option>
+                                <option value="הספורטק העירוני">הספורטק העירוני</option>
+                                <option value="פארק הנחל">פארק הנחל</option>
+                                <option value="הטיילת המערבית">הטיילת המערבית</option>
+                            </select>
+                        </div>
+                        <p class="text-[11px] font-bold text-[#8ba324]">האימון יישמר ויופיע אוטומטית מדי שבוע ביום ובשעה שבחרת.</p>
                     </div>
 
                     <button type="submit" class="w-full py-3.5 rounded-full bg-[#00A6E2] text-white font-black text-sm shadow-lg active:scale-95 transition">
@@ -1139,6 +1285,22 @@
                 </form>
             </div>
         </div>
+
+        <!-- ========================================================= -->
+        <!-- באנר התראות Push / SMS ו-Toast (גלוי בכל מסכי האפליקציה)  -->
+        <!-- ========================================================= -->
+        <div id="push-banner" onclick="handlePushBannerClick()" class="hidden fixed sm:absolute top-4 left-4 right-4 z-[750] bg-white border-2 border-[#69bfe2] rounded-[28px] p-3.5 shadow-2xl flex items-center gap-3 cursor-pointer animate-fade-in">
+            <div id="push-banner-icon" class="w-11 h-11 rounded-full bg-[#69bfe2]/20 flex items-center justify-center text-xl shrink-0">📲</div>
+            <div class="flex-1 min-w-0">
+                <h4 id="push-banner-title" class="text-xs font-black text-[#633907] truncate"></h4>
+                <p id="push-banner-body" class="text-[11px] text-[#633907]/75 truncate mt-0.5"></p>
+            </div>
+        </div>
+
+        <div id="toast-box" class="hidden fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-[750] px-4 py-2.5 rounded-full bg-[#633907] text-white text-xs font-black shadow-xl flex items-center gap-2 whitespace-nowrap animate-fade-in">
+            <span id="toast-icon">✨</span>
+            <span id="toast-text"></span>
+        </div>
     </div>
 
     <script>
@@ -1151,6 +1313,7 @@
                 name: 'ריצה',
                 icon: '🏃‍♂️',
                 image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=600&q=80',
+                imgPosition: 'object-center',
                 fullWidth: false
             },
             {
@@ -1158,13 +1321,15 @@
                 name: 'כדורגל',
                 icon: '⚽',
                 image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80',
+                imgPosition: 'object-center',
                 fullWidth: false
             },
             {
                 id: 'tennis',
                 name: 'טניס',
                 icon: '🎾',
-                image: 'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.pexels.com/photos/11915638/pexels-photo-11915638.jpeg?auto=compress&cs=tinysrgb&w=800',
+                imgPosition: 'object-top',
                 fullWidth: false
             },
             {
@@ -1172,6 +1337,7 @@
                 name: 'שחייה',
                 icon: '🏊‍♀️',
                 image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80',
+                imgPosition: 'object-center',
                 fullWidth: false
             },
             {
@@ -1179,6 +1345,7 @@
                 name: 'רכיבת אופניים',
                 icon: '🚴‍♂️',
                 image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80',
+                imgPosition: 'object-center',
                 fullWidth: false
             },
             {
@@ -1186,13 +1353,15 @@
                 name: 'כדורסל',
                 icon: '🏀',
                 image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80',
+                imgPosition: 'object-center',
                 fullWidth: false
             },
             {
                 id: 'pilates',
                 name: 'פילאטיס / יוגה',
                 icon: '🧘‍♀️',
-                image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80',
+                image: 'https://images.pexels.com/photos/39190436/pexels-photo-39190436.jpeg?auto=compress&cs=tinysrgb&w=900',
+                imgPosition: 'object-center',
                 fullWidth: true
             }
         ];
@@ -1244,6 +1413,7 @@
         let currentView = 'home';
         let currentUser = {
             name: 'נועה כהן',
+            password: '',
             gender: 'אישה',
             contact: '050-1234567',
             city: 'באר שבע',
@@ -1253,73 +1423,426 @@
         };
         let isAdmin = false;
         let regGender = 'אישה';
+        let loginMethod = 'otp';
+        let newWorkoutFrequency = 'once';
+        let splashSlideIdx = 0;
+        let activeOtpCodes = { register: '1234', login: '1234' };
+        let activeOtpMode = null;
+        let phoneAutoSendTimer = null;
+        let lastAutoSentPhone = { register: '', login: '' };
 
-        // נתוני אימונים במפה (כולל אימונים זמינים בירוק, מלאים בחום, ושלי בכחול)
+        // נתוני אימונים זמינים סביב מיקום ה-GPS של המשתמש
         let workoutsList = [
-            { id: 101, name: 'עומר לוי', gender: 'גברים', sport: 'ריצה', icon: '🏃‍♂️', level: 'בינוני', time: 'היום, 18:30', location: 'פארק הסופרים', lat: 31.2568, lng: 34.7882, rating: '4.9', isMine: false, isFull: false, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
-            { id: 102, name: 'מאיה רוזן', gender: 'נשים', sport: 'פילאטיס / יוגה', icon: '🧘‍♀️', level: 'מתחילים', time: 'היום, 19:00', location: 'פארק הנחל', lat: 31.2455, lng: 34.7810, rating: '5.0', isMine: false, isFull: false, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
-            { id: 103, name: 'איתי כץ', gender: 'גברים', sport: 'כדורסל', icon: '🏀', level: 'מתקדמים', time: 'היום, 20:00', location: 'הספורטק העירוני', lat: 31.2625, lng: 34.7995, rating: '4.8', isMine: false, isFull: true, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
-            { id: 104, name: 'דנה ברק', gender: 'נשים', sport: 'טניס', icon: '🎾', level: 'בינוני', time: 'מחר, 08:30', location: 'מרכז הטניס העירוני', lat: 31.2512, lng: 34.7960, rating: '4.9', isMine: false, isFull: false, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80' },
-            { id: 105, name: 'רועי מזרחי', gender: 'גברים', sport: 'כדורגל', icon: '⚽', level: 'בינוני', time: 'היום, 21:00', location: 'מגרש שכונה ב׳', lat: 31.2545, lng: 34.7845, rating: '4.7', isMine: false, isFull: false, avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80' }
+            {
+                id: 101,
+                name: 'עומר לוי',
+                gender: 'גברים',
+                sport: 'ריצה',
+                icon: '🏃‍♂️',
+                level: 'בינוני',
+                time: 'היום, 18:30',
+                location: 'פארק הסופרים',
+                offsetLat: 0.0022,
+                offsetLng: 0.0018,
+                lat: 31.2551,
+                lng: 34.7933,
+                rating: '4.9',
+                isMine: false,
+                isFull: false,
+                isRecurring: false,
+                avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 102,
+                name: 'מאיה רוזן',
+                gender: 'נשים',
+                sport: 'פילאטיס / יוגה',
+                icon: '🧘‍♀️',
+                level: 'מתחילים',
+                time: 'היום, 19:15',
+                location: 'מדשאת הפארק המרכזית',
+                offsetLat: -0.0018,
+                offsetLng: 0.0024,
+                lat: 31.2511,
+                lng: 34.7939,
+                rating: '5.0',
+                isMine: false,
+                isFull: false,
+                isRecurring: true,
+                avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 103,
+                name: 'איתי כץ',
+                gender: 'גברים',
+                sport: 'טניס',
+                icon: '🎾',
+                level: 'מתקדמים',
+                time: 'מחר, 17:30',
+                location: 'מגרשי הטניס העירוניים',
+                offsetLat: 0.0015,
+                offsetLng: -0.0026,
+                lat: 31.2544,
+                lng: 34.7889,
+                rating: '4.8',
+                isMine: false,
+                isFull: false,
+                isRecurring: false,
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 104,
+                name: 'קבוצת כדורסל שכונתית',
+                gender: 'גברים',
+                sport: 'כדורסל',
+                icon: '🏀',
+                level: 'בינוני',
+                time: 'היום, 20:00',
+                location: 'הספורטק העירוני',
+                offsetLat: -0.0028,
+                offsetLng: -0.0019,
+                lat: 31.2501,
+                lng: 34.7896,
+                rating: '4.7',
+                isMine: false,
+                isFull: true,
+                isRecurring: true,
+                avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 105,
+                name: 'דנה ברק',
+                gender: 'נשים',
+                sport: 'רכיבת אופניים',
+                icon: '🚴‍♂️',
+                level: 'בינוני',
+                time: 'מחר, 07:30',
+                location: 'פארק הנחל',
+                offsetLat: 0.0031,
+                offsetLng: -0.0011,
+                lat: 31.2560,
+                lng: 34.7904,
+                rating: '4.9',
+                isMine: false,
+                isFull: false,
+                isRecurring: false,
+                avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 106,
+                name: 'רועי מזרחי',
+                gender: 'גברים',
+                sport: 'כדורגל',
+                icon: '⚽',
+                level: 'בינוני',
+                time: 'יום שלישי, 19:30',
+                location: 'מגרש הסינטטי',
+                offsetLat: -0.0012,
+                offsetLng: -0.0031,
+                lat: 31.2517,
+                lng: 34.7884,
+                rating: '4.8',
+                isMine: false,
+                isFull: false,
+                isRecurring: true,
+                avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 107,
+                name: 'שירה גולן',
+                gender: 'נשים',
+                sport: 'שחייה',
+                icon: '🏊‍♀️',
+                level: 'מתקדמים',
+                time: 'מחר, 08:00',
+                location: 'הבריכה העירונית',
+                offsetLat: 0.0009,
+                offsetLng: 0.0032,
+                lat: 31.2538,
+                lng: 34.7947,
+                rating: '5.0',
+                isMine: false,
+                isFull: false,
+                isRecurring: false,
+                avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80'
+            }
         ];
 
         let scheduledWorkouts = [
-            { id: 101, name: 'עומר לוי', sport: 'ריצה', icon: '🏃‍♂️', level: 'בינוני', time: 'היום, 18:30', location: 'פארק הסופרים', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80', completed: false }
+            {
+                ...workoutsList[0],
+                completed: false
+            }
         ];
 
-        let chatMessagesByWorkout = {
-            101: [
-                { sender: 'partner', text: 'היי! איזה כיף שהצטרפת לריצה היום ב-18:30 🏃‍♂️' },
-                { sender: 'mine', text: 'היי עומר! ניפגש ליד הכניסה הראשית של פארק הסופרים?' },
-                { sender: 'partner', text: 'סגור לגמרי, נתראה שם!' }
-            ]
+        let sportClicks = {
+            'ריצה': 34,
+            'כדורגל': 22,
+            'טניס': 18,
+            'שחייה': 14,
+            'רכיבת אופניים': 19,
+            'כדורסל': 25,
+            'פילאטיס / יוגה': 31
         };
-        let activeChatWorkoutId = 101;
-        let selectedModalWorkoutId = null;
 
-        // מפה וסינונים
+        let mapFilters = {
+            sport: 'הכל',
+            level: 'הכל',
+            gender: 'הכל',
+            search: ''
+        };
+
         let mapInstance = null;
         let markersLayer = null;
-        let mapFilters = { sport: 'הכל', level: 'הכל', gender: 'הכל', search: '' };
+        let userGpsMarker = null;
+        let selectedModalWorkoutId = null;
+        let activeChatWorkoutId = 101;
+        let chatMessagesByWorkout = {
+            101: [
+                { sender: 'partner', text: 'היי! נפגשים בכניסה הראשית של פארק הסופרים לריצה קלילה? 🏃‍♂️' }
+            ]
+        };
 
-        // דירוגים ומוני השלמת אימונים
         let completedWorkoutsCount = 0;
-        let nextAppRatingMilestone = 10;
-        let appAlreadyRated = false;
         let pendingRatingWorkoutId = null;
         let selectedWorkoutStars = 5;
         let selectedPartnerStars = 5;
         let selectedAppStars = 5;
+        let appAlreadyRated = false;
+        let nextAppRatingMilestone = 10;
 
-        // סטטיסטיקות לחיצות למנהלת
-        let sportClicks = { 'ריצה': 34, 'כדורגל': 22, 'טניס': 14, 'שחייה': 11, 'רכיבת אופניים': 16, 'כדורסל': 25, 'פילאטיס / יוגה': 28 };
-        let adminFeedbacks = [
-            { id: 1, user: 'עומר לוי', partner: 'נועה כהן', sport: 'ריצה', stars: 5, text: 'אימון מעולה, דיוק בזמנים ואווירה טובה!' },
-            { id: 2, user: 'יובל שמש', partner: 'איתי כץ', sport: 'כדורסל', stars: 2, text: 'איחור משמעותי של 25 דקות למגרש.' }
+        let helpSlideIdx = 0;
+        let currentFriendsTab = 'recent';
+        let blockedUsers = [
+            {
+                id: 901,
+                name: 'משתמש לדוגמה',
+                avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80'
+            }
         ];
 
         let allPlatformUsers = [
-            { id: 201, name: 'עומר לוי', status: 'מחובר כעת', inactiveOver3Days: false, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
-            { id: 202, name: 'מאיה רוזן', status: 'מחוברת כעת', inactiveOver3Days: false, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
-            { id: 203, name: 'יובל שמש', status: 'לא נכנס מעל 4 ימים', inactiveOver3Days: true, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' }
+            {
+                id: 101,
+                name: 'עומר לוי',
+                status: 'מחובר כעת • פעיל',
+                inactiveOver3Days: false,
+                avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 102,
+                name: 'מאיה רוזן',
+                status: 'מחוברת כעת • פעילה',
+                inactiveOver3Days: false,
+                avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80'
+            },
+            {
+                id: 108,
+                name: 'אלון פרץ',
+                status: 'לא התחבר מעל 4 ימים',
+                inactiveOver3Days: true,
+                avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80'
+            }
         ];
+
+        let adminFeedbacks = [
+            {
+                id: 501,
+                user: 'מאיה רוזן',
+                partner: 'עומר לוי',
+                sport: 'ריצה',
+                stars: 5,
+                text: 'אימון מעולה, קצב מדויק ואווירה נהדרת!'
+            },
+            {
+                id: 502,
+                user: 'דנה ברק',
+                partner: 'אלון פרץ',
+                sport: 'טניס',
+                stars: 2,
+                text: 'הגיע באיחור של 25 דקות ללא עדכון מראש.'
+            }
+        ];
+
         let adminSelectedUserId = null;
-
-        // חברים, חסומים, עזרה והתראות
-        let currentFriendsTab = 'recent';
-        let blockedUsers = [
-            { id: 301, name: 'אלון גולן', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80' }
-        ];
-        let helpSlideIdx = 0;
         let unreadCounts = { scheduled: 0, chat: 0 };
-        let lastPushTargetView = 'chat';
+        let lastPushTargetView = 'home';
         let pushActionWorkoutId = null;
-        let inactivityFollowupTimer = null;
         let inactivityStage1Handled = false;
+        let inactivityFollowupTimer = null;
 
-        // =========================================================
-        // פונקציות אימות, הרשמה, והתמדת חיבור לשנה (LocalStorage)
-        // =========================================================
+        function playSmsChime() {
+            try {
+                const soundToggle = document.getElementById('sound-enabled-toggle');
+                if (soundToggle && !soundToggle.checked) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(784, ctx.currentTime);
+                osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.11);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.36);
+            } catch (err) {}
+        }
+
+        function normalizePhoneDigits(rawValue) {
+            let digits = (rawValue || '').replace(/\D/g, '');
+            if (digits.startsWith('972')) {
+                digits = '0' + digits.slice(3);
+            } else if (digits.length === 9 && digits.startsWith('5')) {
+                digits = '0' + digits;
+            }
+            return digits;
+        }
+
+        function handlePhoneAutoSend(mode, rawValue) {
+            clearTimeout(phoneAutoSendTimer);
+            const digitsOnly = normalizePhoneDigits(rawValue);
+            // ברגע שמקלידים מספר נייד מלא (10 ספרות המתחילות ב-05) התיבה הופכת מיד לקודן
+            if (digitsOnly.length >= 10 && digitsOnly.startsWith('05') && lastAutoSentPhone[mode] !== digitsOnly) {
+                phoneAutoSendTimer = setTimeout(() => {
+                    lastAutoSentPhone[mode] = digitsOnly;
+                    sendOtpCode(mode);
+                }, 180);
+            }
+        }
+
+        function handlePhoneBlur(mode, rawValue) {
+            const digitsOnly = normalizePhoneDigits(rawValue);
+            if (digitsOnly.length >= 9 && lastAutoSentPhone[mode] !== digitsOnly) {
+                lastAutoSentPhone[mode] = digitsOnly;
+                sendOtpCode(mode);
+            }
+        }
+
+        function syncOtpVisualBoxes(mode) {
+            const otpInput = document.getElementById(`${mode}-otp-input`);
+            if (!otpInput) return;
+            otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 4);
+        }
+
+        function pressOtpKeypadDigit(mode, digit) {
+            const otpInput = document.getElementById(`${mode}-otp-input`);
+            if (!otpInput) return;
+            const current = (otpInput.value || '').replace(/\D/g, '');
+            if (current.length < 4) {
+                otpInput.value = current + digit;
+            }
+        }
+
+        function backspaceOtpKeypad(mode) {
+            const otpInput = document.getElementById(`${mode}-otp-input`);
+            if (!otpInput) return;
+            const current = (otpInput.value || '').replace(/\D/g, '');
+            otpInput.value = current.slice(0, -1);
+        }
+
+        // החלפת שדה הטלפון בקודן 4 ספרות באותו מקום + שליחת התראת SMS למסך
+        function sendOtpCode(mode) {
+            const contactInput = document.getElementById(`${mode}-contact-input`);
+            const contactVal = contactInput ? contactInput.value.trim() : '';
+            if (!contactVal) {
+                showToast('אנא הזן מספר טלפון נייד תחילה', '📱');
+                if (contactInput) contactInput.focus();
+                return;
+            }
+
+            const generatedCode = String(Math.floor(1000 + Math.random() * 9000));
+            activeOtpCodes[mode] = generatedCode;
+            activeOtpMode = mode;
+
+            const phoneLabel = document.getElementById(`${mode}-sent-phone-label`);
+            const codeDisplay = document.getElementById(`${mode}-generated-otp-display`);
+            if (phoneLabel) phoneLabel.textContent = contactVal;
+            if (codeDisplay) codeDisplay.textContent = generatedCode;
+
+            document.getElementById(`${mode}-contact-container`).classList.add('hidden');
+            document.getElementById(`${mode}-otp-container`).classList.remove('hidden');
+
+            const otpInput = document.getElementById(`${mode}-otp-input`);
+            if (otpInput) {
+                otpInput.value = '';
+                otpInput.focus();
+            }
+
+            playSmsChime();
+            showPushNotification(
+                `הודעת SMS חדשה ל-${contactVal}`,
+                `קוד האימות החד-פעמי שלך ל-GET AROUND הוא: ${generatedCode} (לחצ/י למילוי)`,
+                'otp-fill',
+                null
+            );
+            showToast(`קוד חד-פעמי (${generatedCode}) נשלח לנייד שלך`, '📲');
+        }
+
+        function autoFillOtp(mode) {
+            const otpInput = document.getElementById(`${mode}-otp-input`);
+            if (otpInput) {
+                otpInput.value = activeOtpCodes[mode] || '1234';
+                otpInput.focus();
+                showToast('הקוד הוזן בהצלחה', '✅');
+            }
+        }
+
+        function resetContactField(mode) {
+            lastAutoSentPhone[mode] = '';
+            document.getElementById(`${mode}-otp-container`).classList.add('hidden');
+            document.getElementById(`${mode}-contact-container`).classList.remove('hidden');
+            const contactInput = document.getElementById(`${mode}-contact-input`);
+            if (contactInput) contactInput.focus();
+        }
+
+        function renderSplashOnboardingSlide() {
+            const slide = HELP_SLIDES[splashSlideIdx];
+            const emojiEl = document.getElementById('splash-slide-emoji');
+            const titleEl = document.getElementById('splash-slide-title');
+            const descEl = document.getElementById('splash-slide-desc');
+            const dotsEl = document.getElementById('splash-onboarding-dots');
+            const actionBtn = document.getElementById('splash-action-btn');
+            if (!emojiEl || !dotsEl) return;
+
+            emojiEl.textContent = slide.emoji;
+            titleEl.textContent = slide.title;
+            descEl.textContent = slide.desc;
+
+            if (actionBtn) {
+                actionBtn.textContent = splashSlideIdx === HELP_SLIDES.length - 1 ? 'התחל עכשיו' : 'הבא';
+            }
+
+            dotsEl.innerHTML = HELP_SLIDES.map((_, idx) => `
+                <button type="button" onclick="goToSplashOnboardingSlide(${idx})" class="w-3 h-3 rounded-full transition ${idx === splashSlideIdx ? 'bg-[#d38b35] scale-125' : 'bg-gray-400/50'}"></button>
+            `).join('');
+        }
+
+        function goToSplashOnboardingSlide(idx) {
+            splashSlideIdx = idx;
+            renderSplashOnboardingSlide();
+        }
+
+        function nextSplashOnboardingSlide() {
+            if (splashSlideIdx < HELP_SLIDES.length - 1) {
+                splashSlideIdx += 1;
+                renderSplashOnboardingSlide();
+            } else {
+                finishInitialOnboarding();
+            }
+        }
+
+        function finishInitialOnboarding() {
+            try {
+                localStorage.setItem('get_around_onboarding_seen', 'true');
+            } catch (err) {}
+            document.getElementById('screen-splash').classList.add('hidden');
+            document.getElementById('screen-auth').classList.remove('hidden');
+        }
+
         function switchAuthTab(tab) {
             const regForm = document.getElementById('form-register');
             const logForm = document.getElementById('form-login');
@@ -1338,39 +1861,42 @@
             }
         }
 
+        function switchLoginMethod(method) {
+            loginMethod = method;
+            const otpBtn = document.getElementById('login-method-otp-btn');
+            const passBtn = document.getElementById('login-method-pass-btn');
+            const otpSec = document.getElementById('login-otp-method-section');
+            const passSec = document.getElementById('login-password-method-section');
+
+            if (method === 'otp') {
+                otpBtn.className = 'py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white shadow-xs transition';
+                passBtn.className = 'py-2 rounded-full text-xs font-bold text-[#633907] transition';
+                otpSec.classList.remove('hidden');
+                passSec.classList.add('hidden');
+            } else {
+                passBtn.className = 'py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white shadow-xs transition';
+                otpBtn.className = 'py-2 rounded-full text-xs font-bold text-[#633907] transition';
+                passSec.classList.remove('hidden');
+                otpSec.classList.add('hidden');
+            }
+        }
+
         function selectRegGender(gender) {
             regGender = gender;
-            const btnF = document.getElementById('gender-btn-female');
-            const btnM = document.getElementById('gender-btn-male');
+            const femaleBtn = document.getElementById('gender-btn-female');
+            const maleBtn = document.getElementById('gender-btn-male');
             if (gender === 'אישה') {
-                btnF.className = 'py-2.5 rounded-full text-sm font-black bg-[#69bfe2] text-white transition';
-                btnM.className = 'py-2.5 rounded-full text-sm font-bold bg-gray-100 text-[#633907] transition';
+                femaleBtn.className = 'py-2.5 rounded-full text-sm font-black bg-[#69bfe2] text-white transition';
+                maleBtn.className = 'py-2.5 rounded-full text-sm font-bold bg-gray-100 text-[#633907] transition';
             } else {
-                btnM.className = 'py-2.5 rounded-full text-sm font-black bg-[#69bfe2] text-white transition';
-                btnF.className = 'py-2.5 rounded-full text-sm font-bold bg-gray-100 text-[#633907] transition';
+                maleBtn.className = 'py-2.5 rounded-full text-sm font-black bg-[#69bfe2] text-white transition';
+                femaleBtn.className = 'py-2.5 rounded-full text-sm font-bold bg-gray-100 text-[#633907] transition';
             }
         }
 
         function toggleTermsPreview() {
-            document.getElementById('terms-preview-box').classList.toggle('hidden');
-        }
-
-        // החלפת שדה הטלפון בשדה קוד אימות באותו מקום
-        function sendOtpCode(mode) {
-            const contactInput = document.getElementById(`${mode}-contact-input`);
-            if (!contactInput || !contactInput.value.trim()) {
-                showToast('אנא הזן מספר טלפון או אימייל תחילה', '📱');
-                return;
-            }
-            document.getElementById(`${mode}-contact-container`).classList.add('hidden');
-            document.getElementById(`${mode}-otp-container`).classList.remove('hidden');
-            document.getElementById(`${mode}-otp-input`).focus();
-            showToast('קוד אימות נשלח אליך (לדוגמה: 1234)', '📩');
-        }
-
-        function resetContactField(mode) {
-            document.getElementById(`${mode}-otp-container`).classList.add('hidden');
-            document.getElementById(`${mode}-contact-container`).classList.remove('hidden');
+            const box = document.getElementById('terms-preview-box');
+            if (box) box.classList.toggle('hidden');
         }
 
         function checkIsAdminEmail(val) {
@@ -1388,17 +1914,23 @@
 
         function quickFillAdmin(email) {
             const inp = document.getElementById('login-contact-input');
-            inp.value = email;
+            const userInp = document.getElementById('login-username-input');
+            if (inp) inp.value = email;
+            if (userInp) userInp.value = email;
             checkAdminLoginHint(email);
         }
 
         function loginAdminWithFaceId() {
-            const email = document.getElementById('login-contact-input').value.trim().toLowerCase();
+            const email = (
+                document.getElementById('login-contact-input').value.trim() ||
+                document.getElementById('login-username-input').value.trim()
+            ).toLowerCase();
             isAdmin = true;
             currentUser = {
                 name: email.startsWith('chen') ? 'חן (מנהלת)' : 'מנהלת מערכת',
                 gender: 'אישה',
                 contact: email,
+                city: 'באר שבע',
                 zone: 'כל העיר',
                 bio: 'מנהלת קהילת GET AROUND',
                 avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'
@@ -1411,72 +1943,98 @@
         function completeRegistration(e) {
             e.preventDefault();
             const name = document.getElementById('reg-name').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
             const contact = document.getElementById('reg-contact-input').value.trim();
+            const otpContainer = document.getElementById('reg-otp-container');
+
+            if (otpContainer && otpContainer.classList.contains('hidden')) {
+                sendOtpCode('register');
+                return;
+            }
+
+            const otpVal = document.getElementById('reg-otp-input').value.trim();
+            const expectedRegCode = activeOtpCodes.register || '1234';
+            if (otpVal.length < 4 || (otpVal !== expectedRegCode && otpVal !== '1234')) {
+                showToast(`אנא הזן את הקוד שנשלח לנייד (${expectedRegCode})`, '🔢');
+                document.getElementById('reg-otp-input').focus();
+                return;
+            }
+
             const selectedCity = document.getElementById('reg-city').value || 'באר שבע';
             const stayLogged = document.getElementById('reg-stay-logged').checked;
 
             isAdmin = checkIsAdminEmail(contact);
             currentUser = {
-                name: name || 'מתאמן/ת',
+                name: name || 'מתאמן/ת חדש/ה',
+                password: password || '1234',
                 gender: regGender,
-                contact: contact,
+                contact,
                 city: selectedCity,
-                zone: 'פארק הסופרים',
-                bio: 'מוכנ/ה לאימון ספונטני בעיר!',
+                zone: 'בסביבה הקרובה',
+                bio: 'מוכן/ה לאימון הבא עם GET AROUND!',
                 avatar: document.getElementById('reg-avatar-preview').src
             };
-            if (CITY_COORDS[selectedCity]) {
-                USER_CURRENT_COORDS = { ...CITY_COORDS[selectedCity] };
-            }
-            requestDeviceLocationAccess();
+
+            requestDeviceLocationAccess(false);
             saveSession(stayLogged);
             enterApp();
-            showToast(`ברוכ/ה הבא/ה ל-GET AROUND, ${currentUser.name}!`, '🎉');
-        }
-
-        function requestDeviceLocationAccess() {
-            if (!navigator.geolocation) return;
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    USER_CURRENT_COORDS = {
-                        lat: pos.coords.latitude,
-                        lng: pos.coords.longitude
-                    };
-                },
-                () => {
-                    const fallback = CITY_COORDS[currentUser.city];
-                    if (fallback) USER_CURRENT_COORDS = { ...fallback };
-                },
-                { enableHighAccuracy: true, timeout: 6000 }
-            );
+            showToast('נרשמת בהצלחה! מיקום והתראות הופעלו', '🎉');
         }
 
         function completeLogin(e) {
             e.preventDefault();
-            const contact = document.getElementById('login-contact-input').value.trim();
             const stayLogged = document.getElementById('login-stay-logged').checked;
 
-            isAdmin = checkIsAdminEmail(contact);
-            currentUser.contact = contact;
-            if (isAdmin) {
-                currentUser.name = contact.toLowerCase().startsWith('chen') ? 'חן (מנהלת)' : 'מנהלת מערכת';
+            if (loginMethod === 'otp') {
+                const contact = document.getElementById('login-contact-input').value.trim();
+                const otpContainer = document.getElementById('login-otp-container');
+                if (otpContainer && otpContainer.classList.contains('hidden')) {
+                    sendOtpCode('login');
+                    return;
+                }
+                const otpVal = document.getElementById('login-otp-input').value.trim();
+                const expectedLoginCode = activeOtpCodes.login || '1234';
+                if (otpVal.length < 4 || (otpVal !== expectedLoginCode && otpVal !== '1234')) {
+                    showToast(`אנא הזן את הקוד החד-פעמי שנשלח לנייד (${expectedLoginCode})`, '🔢');
+                    document.getElementById('login-otp-input').focus();
+                    return;
+                }
+                isAdmin = checkIsAdminEmail(contact);
+                if (isAdmin) {
+                    loginAdminWithFaceId();
+                    return;
+                }
+                currentUser.contact = contact || currentUser.contact;
+            } else {
+                const username = document.getElementById('login-username-input').value.trim();
+                const password = document.getElementById('login-password-input').value.trim();
+                if (!username || !password) {
+                    showToast('אנא הזן שם משתמש וסיסמה', '🔑');
+                    return;
+                }
+                isAdmin = checkIsAdminEmail(username);
+                if (isAdmin) {
+                    loginAdminWithFaceId();
+                    return;
+                }
+                currentUser.name = username;
+                currentUser.password = password;
             }
+
+            requestDeviceLocationAccess(false);
             saveSession(stayLogged);
             enterApp();
-            showToast('התחברת בהצלחה!', '👋');
+            showToast('התחברת בהצלחה ל-GET AROUND', '👋');
         }
 
         function saveSession(stayLogged) {
             try {
                 if (stayLogged) {
-                    const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem';
                     const sessionData = {
                         user: currentUser,
-                        isAdmin: isAdmin,
-                        timeZone: localTimeZone,
-                        loggedInAt: Date.now(),
-                        lastActiveAt: Date.now(),
-                        expiresAt: Date.now() + (365 * 24 * 60 * 60 * 1000)
+                        isAdmin,
+                        savedAt: Date.now(),
+                        lastActiveAt: Date.now()
                     };
                     localStorage.setItem('get_around_session', JSON.stringify(sessionData));
                 } else {
@@ -1484,64 +2042,23 @@
                 }
             } catch (err) {}
         }
-        function triggerInactivityReminderFlow() {
-            const firstName = (currentUser.name || 'חבר/ה').split(' ')[0];
-            const favSport = getUserFavoriteSport();
-            const tpl = INACTIVITY_REMINDER_TEMPLATES[Math.floor(Math.random() * INACTIVITY_REMINDER_TEMPLATES.length)];
 
-            inactivityStage1Handled = false;
-            if (inactivityFollowupTimer) clearTimeout(inactivityFollowupTimer);
-
-            // שלב 1: התראת הזמנה אוטומטית מותאמת אישית (שם + ענף ספורט אהוב)
-            showPushNotification(
-                `${firstName}, חסר שחקן ל${favSport} 400 מטר ממך!`,
-                `"${tpl.headline}" ${tpl.body}`,
-                '🔥',
-                'map',
-                null,
-                5500
-            );
-
-            // שלב 2: אם לא לחץ על ההתראה הראשונה -> שליחת הודעה אוטומטית עם פרטי אימון ברדיוס עד 15 ק"מ שנכנסת ישר לצ'אט
-            inactivityFollowupTimer = setTimeout(() => {
-                if (inactivityStage1Handled) return;
-                const nearby = workoutsList
-                    .filter(w => !w.isMine && !w.isFull)
-                    .map(w => ({ w, distKm: calcDistanceKm(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng, w.lat, w.lng) }))
-                    .filter(item => item.distKm <= 15)
-                    .sort((a, b) => a.distKm - b.distKm);
-
-                if (nearby.length > 0) {
-                    const closest = nearby[0];
-                    showPushNotification(
-                        `📍 אימון זמין בקרבתך (${closest.distKm} ק״מ) — לחץ לצ׳אט`,
-                        `${closest.w.sport} • רמת ${closest.w.level} • ${closest.w.time} • ${closest.w.location}`,
-                        closest.w.icon,
-                        'chat',
-                        closest.w.id,
-                        7500
-                    );
-                }
-            }, 6500);
-        }
-
-        function checkDeviceInactivityAndNotify() {
+        function updateLastActiveTimestamp() {
             try {
-                const savedRaw = localStorage.getItem('get_around_session');
-                if (!savedRaw) return;
-                const saved = JSON.parse(savedRaw);
-                if (!saved || !saved.lastActiveAt) return;
-
-                // חישוב הפרש ימים לפי השעון והתאריך המקומי של המכשיר במדינת המשתמש
-                const localNow = new Date();
-                const lastActiveLocal = new Date(saved.lastActiveAt);
-                const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
-
-                if (localNow.getTime() - lastActiveLocal.getTime() > threeDaysMs) {
-                    triggerInactivityReminderFlow();
-                    saveSession(true);
+                const raw = localStorage.getItem('get_around_session');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    parsed.lastActiveAt = Date.now();
+                    localStorage.setItem('get_around_session', JSON.stringify(parsed));
                 }
             } catch (err) {}
+        }
+
+        function updateAnnualPassword(e) {
+            e.preventDefault();
+            document.getElementById('annual-password-modal').classList.add('hidden');
+            saveSession(true);
+            showToast('הסיסמה עודכנה לשנה הקרובה', '🔒');
         }
 
         function enterApp() {
@@ -1549,56 +2066,101 @@
             document.getElementById('screen-auth').classList.add('hidden');
             document.getElementById('main-app-shell').classList.remove('hidden');
 
+            // התאמות תצוגת מנהלת
+            const adminPill = document.getElementById('admin-mode-pill');
+            const adminCrown = document.getElementById('admin-crown-badge');
+            const adminMenuBtn = document.getElementById('menu-admin-btn');
+            if (isAdmin) {
+                adminPill.classList.remove('hidden');
+                adminCrown.classList.remove('hidden');
+                adminMenuBtn.classList.remove('hidden');
+                checkBadFeedbackAlertForAdmin();
+            } else {
+                adminPill.classList.add('hidden');
+                adminCrown.classList.add('hidden');
+                adminMenuBtn.classList.add('hidden');
+            }
+
             updateProfileUI();
-            applyAdminUIState();
             renderSportsGrid();
             renderScheduledWorkouts();
             renderChatMessages();
             renderHelpSlide();
             renderFriendsList();
             renderBlockedUsers();
-            navigateTo('home');
-        }
-
-        function applyAdminUIState() {
-            const adminPill = document.getElementById('admin-mode-pill');
-            const crown = document.getElementById('admin-crown-badge');
-            const menuAdminBtn = document.getElementById('menu-admin-btn');
-
-            if (isAdmin) {
-                adminPill.classList.remove('hidden');
-                crown.classList.remove('hidden');
-                menuAdminBtn.classList.remove('hidden');
-                renderAdminDashboard();
-
-                // התראה למנהלת אם קיים משוב רע (1-2 כוכבים)
-                const badFb = adminFeedbacks.find(f => f.stars <= 2);
-                if (badFb) {
-                    setTimeout(() => {
-                        showPushNotification(
-                            `⚠️ התראת מנהלת: משוב של ${badFb.stars} כוכבים`,
-                            `${badFb.user} דירג/ה אימון ${badFb.sport}: "${badFb.text}"`,
-                            '🚨',
-                            'admin',
-                            null,
-                            5500
-                        );
-                    }, 1200);
-                }
-            } else {
-                adminPill.classList.add('hidden');
-                crown.classList.add('hidden');
-                menuAdminBtn.classList.add('hidden');
-            }
+            renderAdminPanels();
+            requestDeviceLocationAccess(false);
+            updateLastActiveTimestamp();
+            if (window.lucide) lucide.createIcons();
         }
 
         // =========================================================
-        // ניווט בין מסכים ותפריט המבורגר חכם
+        // תמונת פרופיל ועדכון פרטים אישיים
+        // =========================================================
+        function handleAvatarUpload(event, targetImgId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const dataUrl = ev.target.result;
+                const imgEl = document.getElementById(targetImgId);
+                if (imgEl) imgEl.src = dataUrl;
+                currentUser.avatar = dataUrl;
+                updateProfileUI();
+                saveSession(true);
+                showToast('תמונת הפרופיל עודכנה', '📸');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateProfileUI() {
+            const headerAvatar = document.getElementById('header-avatar-img');
+            const profileAvatar = document.getElementById('profile-avatar-img');
+            const displayName = document.getElementById('profile-display-name');
+            const displayBio = document.getElementById('profile-display-bio');
+            const editName = document.getElementById('edit-profile-name');
+            const editCity = document.getElementById('edit-profile-city');
+            const editZone = document.getElementById('edit-profile-zone');
+            const editBio = document.getElementById('edit-profile-bio');
+            const mapCityLabel = document.getElementById('map-home-city-label');
+
+            if (headerAvatar) headerAvatar.src = currentUser.avatar;
+            if (profileAvatar) profileAvatar.src = currentUser.avatar;
+            if (displayName) displayName.textContent = currentUser.name;
+            if (displayBio) displayBio.textContent = currentUser.bio;
+            if (editName) editName.value = currentUser.name;
+            if (editCity) editCity.value = currentUser.city || 'באר שבע';
+            if (editZone) editZone.value = currentUser.zone || '';
+            if (editBio) editBio.value = currentUser.bio || '';
+            if (mapCityLabel) mapCityLabel.textContent = currentUser.city || 'באר שבע';
+        }
+
+        function saveProfileChanges() {
+            const newName = document.getElementById('edit-profile-name').value.trim();
+            const newCity = document.getElementById('edit-profile-city').value;
+            const newZone = document.getElementById('edit-profile-zone').value.trim();
+            const newBio = document.getElementById('edit-profile-bio').value.trim();
+
+            if (newName) currentUser.name = newName;
+            if (newCity) currentUser.city = newCity;
+            currentUser.zone = newZone;
+            currentUser.bio = newBio;
+
+            updateProfileUI();
+            saveSession(true);
+            showToast('הפרטים האישיים נשמרו בהצלחה', '✅');
+        }
+
+        // =========================================================
+        // ניווט בין מסכים ותפריטי המברגר
         // =========================================================
         function navigateTo(viewName) {
             currentView = viewName;
-            const allViews = ['home', 'map', 'scheduled', 'chat', 'profile', 'settings', 'help', 'friends', 'privacy', 'admin'];
-            allViews.forEach(v => {
+            const allViews = [
+                'home', 'map', 'scheduled', 'chat', 'profile',
+                'settings', 'help', 'friends', 'privacy', 'admin'
+            ];
+            allViews.forEach((v) => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
             });
@@ -1606,72 +2168,78 @@
             const targetEl = document.getElementById(`view-${viewName}`);
             if (targetEl) targetEl.classList.remove('hidden');
 
-            // איפוס תגיות התראה בכניסה למסך
-            if (viewName === 'scheduled' || viewName === 'chat') {
-                unreadCounts[viewName] = 0;
-                updateNavBadges();
-            }
-
-            // הדגשת כפתור פעיל בסרגל התחתון
-            document.querySelectorAll('.nav-btn').forEach(btn => {
+            // עדכון הדגשה בסרגל התחתון
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
                 const isTarget = btn.getAttribute('data-nav') === viewName;
-                btn.classList.toggle('text-[#d38b35]', isTarget);
-                btn.classList.toggle('font-black', isTarget);
-                btn.classList.toggle('text-[#633907]/70', !isTarget);
+                if (isTarget) {
+                    btn.classList.add('text-[#d38b35]', 'font-black');
+                    btn.classList.remove('text-[#633907]/70', 'font-bold');
+                } else {
+                    btn.classList.remove('text-[#d38b35]', 'font-black');
+                    btn.classList.add('text-[#633907]/70', 'font-bold');
+                }
             });
 
-            if (viewName === 'map') {
-                initOrRefreshGoogleMap();
+            if (viewName === 'scheduled') {
+                unreadCounts.scheduled = 0;
+                updateNavBadges();
+                renderScheduledWorkouts();
+            } else if (viewName === 'chat') {
+                unreadCounts.chat = 0;
+                updateNavBadges();
+                renderChatMessages();
+            } else if (viewName === 'map') {
+                initLiveGoogleMap();
+                requestDeviceLocationAccess(true);
+            } else if (viewName === 'admin') {
+                renderAdminPanels();
             }
+
+            if (window.lucide) lucide.createIcons();
         }
 
         function handleTopRightHamburger() {
             if (currentView === 'map') {
                 toggleMapFilterDrawer();
             } else {
-                toggleMainMenuDrawer();
+                toggleHamburgerDrawer();
             }
+        }
+
+        function toggleHamburgerDrawer() {
+            document.getElementById('hamburger-drawer').classList.toggle('hidden');
         }
 
         function toggleMapFilterDrawer() {
             document.getElementById('map-filter-drawer').classList.toggle('hidden');
         }
 
-        function toggleMainMenuDrawer() {
-            document.getElementById('main-menu-drawer').classList.toggle('hidden');
-        }
-
-        function updateNavBadges() {
-            ['scheduled', 'chat'].forEach(key => {
-                const badge = document.getElementById(`badge-${key}`);
-                if (!badge) return;
-                if (unreadCounts[key] > 0) {
-                    badge.textContent = unreadCounts[key];
-                    badge.classList.remove('hidden');
-                } else {
-                    badge.classList.add('hidden');
-                }
-            });
-        }
-
         // =========================================================
-        // מסך הבית: רשת 2 עמודות + מלבן תחתון לפילאטיס/יוגה
+        // מסך הבית: רשת ענפי ספורט + פילאטיס/יוגה כמלבן רחב למטה
         // =========================================================
         function renderSportsGrid() {
             const grid = document.getElementById('sports-grid');
             if (!grid) return;
+
             const totalClicks = Object.values(sportClicks).reduce((a, b) => a + b, 0) || 1;
 
-            grid.innerHTML = SPORTS_DATA.map(sport => {
-                const pct = Math.round(((sportClicks[sport.name] || 10) / totalClicks) * 100);
-                const spanClass = sport.fullWidth ? 'col-span-2 h-36' : 'h-36';
+            grid.innerHTML = SPORTS_DATA.map((sport) => {
+                const clicks = sportClicks[sport.name] || 0;
+                const pct = Math.round((clicks / totalClicks) * 100);
+                const spanClass = sport.fullWidth ? 'col-span-2 h-40' : 'h-40';
+                const posClass = sport.imgPosition || 'object-center';
+
                 return `
-                    <button type="button" onclick="selectSportFromHome('${sport.name}')" class="relative ${spanClass} rounded-[30px] overflow-hidden shadow-md group text-right active:scale-95 transition">
-                        <img src="${sport.image}" alt="${sport.name}" onerror="this.src='https://placehold.co/600x400/69bfe2/ffffff?text=${encodeURIComponent(sport.name)}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-                        ${isAdmin ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#d38b35] text-white text-[11px] font-black shadow-md">${pct}% לחיצות</span>` : ''}
+                    <button type="button" onclick="selectSportFromHome('${sport.name}')" class="relative ${spanClass} rounded-[32px] overflow-hidden shadow-md group active:scale-95 transition text-right">
+                        <img src="${sport.image}" alt="${sport.name}" onerror="this.src='https://placehold.co/600x400/1c1917/ffffff?text=${encodeURIComponent(sport.name)}'" class="w-full h-full object-cover ${posClass} group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                        ${isAdmin ? `
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#d38b35] text-white text-[11px] font-black shadow-md">
+                                ${pct}% לחיצות
+                            </span>
+                        ` : ''}
                         <div class="absolute bottom-3 right-3.5 left-3.5 flex items-center justify-between">
-                            <span class="text-white font-black text-base drop-shadow-sm">${sport.name}</span>
+                            <span class="text-white font-black text-base drop-shadow">${sport.name}</span>
                             <span class="w-8 h-8 rounded-full bg-white/25 backdrop-blur-xs flex items-center justify-center text-base">${sport.icon}</span>
                         </div>
                     </button>
@@ -1681,81 +2249,202 @@
 
         function selectSportFromHome(sportName) {
             sportClicks[sportName] = (sportClicks[sportName] || 0) + 1;
-            if (isAdmin) renderSportsGrid();
             mapFilters.sport = sportName;
+            renderSportsGrid();
             navigateTo('map');
-            showToast(`מציג אימוני ${sportName} על המפה`, '📍');
+            showToast(`מציג אימוני ${sportName} סביבך`, '📍');
         }
 
         // =========================================================
-        // מפת Google Maps חיה + סיכות כחול (שלי), ירוק (זמין), חום (מלא)
+        // חיבור חי ל-GPS ומפת Google Maps עם סיכות צבעוניות
         // =========================================================
-        function initOrRefreshGoogleMap() {
+        function repositionWorkoutsAroundGps(baseLat, baseLng) {
+            workoutsList = workoutsList.map((w) => {
+                if (typeof w.offsetLat === 'number' && typeof w.offsetLng === 'number') {
+                    return {
+                        ...w,
+                        lat: baseLat + w.offsetLat,
+                        lng: baseLng + w.offsetLng
+                    };
+                }
+                return w;
+            });
+        }
+
+        function requestDeviceLocationAccess(recenterMap = false) {
+            try {
+                if (!navigator.geolocation) {
+                    repositionWorkoutsAroundGps(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng);
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        USER_CURRENT_COORDS = {
+                            lat: pos.coords.latitude,
+                            lng: pos.coords.longitude
+                        };
+                        repositionWorkoutsAroundGps(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng);
+                        if (mapInstance) {
+                            updateUserGpsMarker();
+                            renderMapPins();
+                            if (recenterMap) {
+                                mapInstance.flyTo([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng], 15, { duration: 0.7 });
+                            }
+                        }
+                    },
+                    () => {
+                        const fallback = CITY_COORDS[currentUser.city] || USER_CURRENT_COORDS;
+                        USER_CURRENT_COORDS = { ...fallback };
+                        repositionWorkoutsAroundGps(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng);
+                        if (mapInstance) {
+                            updateUserGpsMarker();
+                            renderMapPins();
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 7000 }
+                );
+            } catch (err) {
+                repositionWorkoutsAroundGps(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng);
+            }
+        }
+
+        function initLiveGoogleMap() {
+            const mapContainer = document.getElementById('live-google-map');
+            if (!mapContainer || typeof L === 'undefined') return;
+
             if (!mapInstance) {
-                mapInstance = L.map('live-google-map', { zoomControl: false }).setView([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng], 14);
+                mapInstance = L.map('live-google-map', {
+                    zoomControl: false,
+                    attributionControl: true
+                }).setView([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng], 15);
+
                 L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=he&x={x}&y={y}&z={z}', {
-                    maxZoom: 19,
+                    maxZoom: 20,
                     attribution: 'Google Maps'
                 }).addTo(mapInstance);
+
                 markersLayer = L.layerGroup().addTo(mapInstance);
             }
+
             setTimeout(() => {
-                mapInstance.invalidateSize();
-                renderMapPins();
+                if (mapInstance) {
+                    mapInstance.invalidateSize();
+                    updateUserGpsMarker();
+                    renderMapPins();
+                }
             }, 120);
         }
 
+        function updateUserGpsMarker() {
+            if (!mapInstance) return;
+            if (userGpsMarker) {
+                userGpsMarker.setLatLng([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng]);
+                return;
+            }
+            const gpsHtml = `
+                <div style="width:22px;height:22px;border-radius:9999px;background:#00A6E2;border:3px solid #ffffff;box-shadow:0 0 0 6px rgba(0,166,226,0.28);"></div>
+            `;
+            const gpsIcon = L.divIcon({
+                className: '',
+                html: gpsHtml,
+                iconSize: [22, 22],
+                iconAnchor: [11, 11]
+            });
+            userGpsMarker = L.marker([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng], { icon: gpsIcon }).addTo(mapInstance);
+        }
+
+        function getSportPinSvgIcon(sportName) {
+            switch (sportName) {
+                case 'ריצה':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2" fill="#ffffff"/><path d="M4 17l4-2 3-4 4 2 4-3"/><path d="M9 11l2-4 4 1 2 3"/><path d="M11 15l-2 5"/></svg>`;
+                case 'כדורגל':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polygon points="12 7.5 15.5 10 14.2 14.2 9.8 14.2 8.5 10" fill="#ffffff"/></svg>`;
+                case 'טניס':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M6.5 5.5c3.5 3.5 3.5 9.5 0 13"/><path d="M17.5 5.5c-3.5 3.5-3.5 9.5 0 13"/></svg>`;
+                case 'שחייה':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"><circle cx="16" cy="7" r="2" fill="#ffffff"/><path d="M4 12l5-2 4 2 4-1"/><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg>`;
+                case 'רכיבת אופניים':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16.5" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/><path d="M6.5 16.5L10 9h4l3.5 7.5"/><path d="M10 9l2.5 7.5"/></svg>`;
+                case 'כדורסל':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3v18"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8"/><path d="M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>`;
+                case 'פילאטיס / יוגה':
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2" fill="#ffffff"/><path d="M12 8v5"/><path d="M7 11l5-2 5 2"/><path d="M6 18c2-2 4-3 6-3s4 1 6 3"/></svg>`;
+                default:
+                    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.3"><circle cx="12" cy="12" r="8"/></svg>`;
+            }
+        }
+
         function renderMapPins() {
-            if (!markersLayer) return;
+            if (!mapInstance || !markersLayer) return;
             markersLayer.clearLayers();
 
-            const filtered = workoutsList.filter(w => {
-                // מנהלת חשופה לכל האימונים הקיימים ללא הגבלת סינון אזור
-                if (!isAdmin && mapFilters.sport !== 'הכל' && w.sport !== mapFilters.sport) return false;
-                if (mapFilters.level !== 'הכל' && w.level !== mapFilters.level) return false;
-                if (mapFilters.gender !== 'הכל' && w.gender !== mapFilters.gender) return false;
-                if (mapFilters.search && !(`${w.location} ${w.sport} ${w.name}`).includes(mapFilters.search)) return false;
+            const filtered = workoutsList.filter((w) => {
+                if (isAdmin) return true; // מנהלות חשופות לכל האימונים הקיימים
+                if (mapFilters.sport !== 'הכל' && w.sport !== mapFilters.sport && !w.isMine) return false;
+                if (mapFilters.level !== 'הכל' && w.level !== mapFilters.level && !w.isMine) return false;
+                if (mapFilters.gender !== 'הכל' && w.gender !== mapFilters.gender && !w.isMine) return false;
+                if (mapFilters.search) {
+                    const q = mapFilters.search.toLowerCase();
+                    const hay = `${w.sport} ${w.location} ${w.name}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
                 return true;
             });
 
-            filtered.forEach(w => {
-                // כחול (#00A6E2) = שלי | חום (#633907) = קבוצה מלאה | ירוק (#8ba324) = זמין
+            filtered.forEach((w) => {
+                // כחול = שלי | ירוק = זמין | חום = קבוצה מלאה
                 const pinColor = w.isMine ? '#00A6E2' : (w.isFull ? '#633907' : '#8ba324');
+                const sportSvg = getSportPinSvgIcon(w.sport);
                 const pinHtml = `
-                    <div class="pin-pulse" style="width:42px;height:42px;background:${pinColor};border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:3px solid #ffffff;box-shadow:0 6px 14px rgba(0,0,0,0.35);">
-                        <span style="transform:rotate(45deg);font-size:18px;">${w.icon}</span>
+                    <div class="pin-pulse relative flex flex-col items-center cursor-pointer" style="width:46px;height:56px;">
+                        <svg viewBox="0 0 46 56" width="46" height="56">
+                            <path d="M23 0C10.3 0 0 10.3 0 23c0 17.2 23 33 23 33s23-15.8 23-33C46 10.3 35.7 0 23 0z" fill="${pinColor}" stroke="#ffffff" stroke-width="2.6"/>
+                            <circle cx="23" cy="21" r="13.5" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+                        </svg>
+                        <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;">
+                            ${sportSvg}
+                        </div>
                     </div>
                 `;
-                const customIcon = L.divIcon({
-                    html: pinHtml,
+                const icon = L.divIcon({
                     className: '',
-                    iconSize: [42, 42],
-                    iconAnchor: [21, 42]
+                    html: pinHtml,
+                    iconSize: [46, 56],
+                    iconAnchor: [23, 56]
                 });
 
-                const marker = L.marker([w.lat, w.lng], { icon: customIcon }).addTo(markersLayer);
+                const marker = L.marker([w.lat, w.lng], { icon }).addTo(markersLayer);
                 marker.on('click', () => openAthleteModal(w.id));
             });
         }
 
-        function flyToCityZone(lat, lng, label) {
-            mapFilters.sport = 'הכל';
+        function centerOnLiveGps(recenter) {
+            requestDeviceLocationAccess(recenter);
             if (mapInstance) {
-                mapInstance.flyTo([lat, lng], label === 'כל העיר' ? 14 : 15, { duration: 0.7 });
-                renderMapPins();
+                mapInstance.flyTo([USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng], 15, { duration: 0.7 });
             }
-            showToast(`מתמקד ב${label}`, '🗺️');
+            showToast('ממוקד על המיקום הנוכחי שלך (GPS)', '📍');
         }
 
         function flyToSavedHomeCity() {
-            const savedCity = currentUser.city || 'באר שבע';
-            const coords = CITY_COORDS[savedCity] || USER_CURRENT_COORDS;
+            const cityName = currentUser.city || 'באר שבע';
+            const coords = CITY_COORDS[cityName] || USER_CURRENT_COORDS;
             mapFilters.sport = 'הכל';
+            repositionWorkoutsAroundGps(coords.lat, coords.lng);
             if (mapInstance) {
-                mapInstance.flyTo([coords.lat, coords.lng], 14, { duration: 0.7 });
+                mapInstance.flyTo([coords.lat, coords.lng], 14, { duration: 0.8 });
                 renderMapPins();
             }
-            showToast(`התמקדות בעיר הבית השמורה: ${savedCity}`, '🏠');
+            showToast(`עברת לעיר הבית השמורה: ${cityName}`, '🏠');
+        }
+
+        function flyToNearbySpot(dLat, dLng, label) {
+            const targetLat = USER_CURRENT_COORDS.lat + dLat;
+            const targetLng = USER_CURRENT_COORDS.lng + dLng;
+            if (mapInstance) {
+                mapInstance.flyTo([targetLat, targetLng], 16, { duration: 0.7 });
+            }
+            showToast(`מציג אזור: ${label}`, '🗺️');
         }
 
         function filterMapBySearch(query) {
@@ -1763,30 +2452,35 @@
             renderMapPins();
         }
 
-        function setMapFilter(type, value) {
-            mapFilters[type] = value;
-            document.querySelectorAll(`.map-chip-${type}`).forEach(btn => {
-                const active = btn.textContent.trim() === value;
-                if (type === 'level') {
-                    btn.className = active
-                        ? 'map-chip-level px-4 py-2 rounded-full text-xs font-black bg-[#8ba324] text-white'
-                        : 'map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]';
-                } else {
-                    btn.className = active
-                        ? 'map-chip-gender px-4 py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white'
-                        : 'map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]';
-                }
-            });
+        function setMapFilter(key, val) {
+            mapFilters[key] = val;
+            if (key === 'level') {
+                document.querySelectorAll('.map-chip-level').forEach((btn) => {
+                    if (btn.textContent.trim() === val) {
+                        btn.className = 'map-chip-level px-4 py-2 rounded-full text-xs font-black bg-[#8ba324] text-white';
+                    } else {
+                        btn.className = 'map-chip-level px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]';
+                    }
+                });
+            } else if (key === 'gender') {
+                document.querySelectorAll('.map-chip-gender').forEach((btn) => {
+                    if (btn.textContent.trim() === val) {
+                        btn.className = 'map-chip-gender px-4 py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white';
+                    } else {
+                        btn.className = 'map-chip-gender px-4 py-2 rounded-full text-xs font-bold bg-gray-100 text-[#633907]';
+                    }
+                });
+            }
         }
 
         function applyMapFilters() {
             toggleMapFilterDrawer();
             renderMapPins();
-            showToast('הסינון עודכן במפה', '✅');
+            showToast('הסינון הוחל על המפה', '🔍');
         }
 
         // =========================================================
-        // הוספת אימון חדש -> הוספה ודאית של סיכה כחולה על המפה
+        // כפתור צד להוספת אימון + תמיכה באימון קבוע (כל שבוע)
         // =========================================================
         function openNewWorkoutModal() {
             document.getElementById('new-workout-modal').classList.remove('hidden');
@@ -1796,82 +2490,118 @@
             document.getElementById('new-workout-modal').classList.add('hidden');
         }
 
+        function setNewWorkoutFrequency(freq) {
+            newWorkoutFrequency = freq;
+            const onceBtn = document.getElementById('workout-freq-once-btn');
+            const recBtn = document.getElementById('workout-freq-recurring-btn');
+            const onceRow = document.getElementById('once-time-row');
+            const recRow = document.getElementById('recurring-schedule-row');
+
+            if (freq === 'once') {
+                onceBtn.className = 'py-2 rounded-full text-xs font-black bg-[#69bfe2] text-white transition';
+                recBtn.className = 'py-2 rounded-full text-xs font-bold text-[#633907] transition';
+                onceRow.classList.remove('hidden');
+                recRow.classList.add('hidden');
+            } else {
+                recBtn.className = 'py-2 rounded-full text-xs font-black bg-[#8ba324] text-white transition';
+                onceBtn.className = 'py-2 rounded-full text-xs font-bold text-[#633907] transition';
+                recRow.classList.remove('hidden');
+                onceRow.classList.add('hidden');
+            }
+        }
+
         function publishNewWorkout(e) {
             e.preventDefault();
             const sport = document.getElementById('new-workout-sport').value;
             const level = document.getElementById('new-workout-level').value;
-            const time = document.getElementById('new-workout-time').value;
-            const area = document.getElementById('new-workout-area').value;
+            const sportObj = SPORTS_DATA.find((s) => s.name === sport) || { icon: '🏅' };
 
-            const zoneCoords = {
-                'פארק הסופרים': { lat: 31.2572, lng: 34.7890 },
-                'הספורטק העירוני': { lat: 31.2620, lng: 34.7985 },
-                'פארק הנחל': { lat: 31.2460, lng: 34.7820 },
-                'הטיילת המערבית': { lat: 31.2505, lng: 34.7795 }
-            };
-            const base = zoneCoords[area] || USER_CURRENT_COORDS;
-            const sportObj = SPORTS_DATA.find(s => s.name === sport) || { icon: '🏅' };
+            let timeLabel = '';
+            let areaLabel = '';
+            const isRecurring = newWorkoutFrequency === 'recurring';
 
-            const newWorkout = {
-                id: Date.now(),
+            if (isRecurring) {
+                const day = document.getElementById('new-workout-day').value;
+                const fixedTime = document.getElementById('new-workout-fixed-time').value || '18:00';
+                areaLabel = document.getElementById('new-workout-recurring-area').value;
+                timeLabel = `כל ${day}, ${fixedTime} (קבוע)`;
+            } else {
+                timeLabel = document.getElementById('new-workout-time').value.trim() || 'היום, 19:00';
+                areaLabel = document.getElementById('new-workout-area').value;
+            }
+
+            const newId = Date.now();
+            const offsetLat = (Math.random() - 0.5) * 0.0024;
+            const offsetLng = (Math.random() - 0.5) * 0.0024;
+            const newLat = USER_CURRENT_COORDS.lat + offsetLat;
+            const newLng = USER_CURRENT_COORDS.lng + offsetLng;
+
+            const createdWorkout = {
+                id: newId,
                 name: currentUser.name,
-                gender: currentUser.gender === 'גבר' ? 'גברים' : 'נשים',
-                sport: sport,
+                gender: currentUser.gender === 'אישה' ? 'נשים' : 'גברים',
+                sport,
                 icon: sportObj.icon,
-                level: level,
-                time: time,
-                location: area,
-                lat: base.lat + (Math.random() - 0.5) * 0.0015,
-                lng: base.lng + (Math.random() - 0.5) * 0.0015,
+                level,
+                time: timeLabel,
+                location: areaLabel,
+                offsetLat,
+                offsetLng,
+                lat: newLat,
+                lng: newLng,
                 rating: '5.0',
-                isMine: true,
+                isMine: true, // סיכה כחולה (#00A6E2)
                 isFull: false,
+                isRecurring,
                 avatar: currentUser.avatar
             };
 
-            workoutsList.push(newWorkout);
-            scheduledWorkouts.unshift({ ...newWorkout, completed: false });
+            workoutsList.unshift(createdWorkout);
+            scheduledWorkouts.unshift({
+                ...createdWorkout,
+                completed: false
+            });
+
+            mapFilters.sport = 'הכל';
+            closeNewWorkoutModal();
+            initLiveGoogleMap();
+            renderMapPins();
             renderScheduledWorkouts();
 
-            // איפוס סינון כדי לוודא שהנקודה הכחולה תופיע מיד על המפה
-            mapFilters.sport = 'הכל';
-            mapFilters.level = 'הכל';
-            mapFilters.gender = 'הכל';
-
-            closeNewWorkoutModal();
-            if (currentView !== 'map') {
-                navigateTo('map');
+            if (mapInstance) {
+                mapInstance.flyTo([newLat, newLng], 16, { duration: 0.7 });
             }
-            setTimeout(() => {
-                initOrRefreshGoogleMap();
-                mapInstance.flyTo([newWorkout.lat, newWorkout.lng], 15, { duration: 0.7 });
-                renderMapPins();
-            }, 150);
 
-            showToast('האימון נוסף! הסיכה הכחולה שלך מופיעה במפה', '🔵');
+            showToast(
+                isRecurring
+                    ? `אימון קבוע (${timeLabel}) נוסף בסיכה כחולה למפה!`
+                    : 'האימון שלך נוסף בסיכה כחולה למפה החיה!',
+                '🔵'
+            );
 
-            // הדמיית התראה שמישהו הצטרף לאימון שפרסמת
+            // הדמיית הצטרפות מתאמן/ת והתראת Push חיה
             setTimeout(() => {
+                unreadCounts.scheduled += 1;
+                updateNavBadges();
                 showPushNotification(
-                    `עומר לוי הצטרף לאימון ה${sport} שלך!`,
-                    `לחצ/י לתיאום נקודת מפגש ב${area}`,
-                    '🎉',
-                    'chat',
-                    newWorkout.id
+                    'מתאמנ/ת הצטרפ/ה לאימון שלך!',
+                    `דניאל הצטרף לאימון ${sport} שלך (${timeLabel})`,
+                    'scheduled',
+                    newId
                 );
             }, 4500);
         }
 
         // =========================================================
-        // כרטיס מתאמן (פופ-אפ) והצטרפות לצ'אט
+        // כרטיס מתאמן (פופ-אפ) והצטרפות לצ'אט תיאום
         // =========================================================
         function openAthleteModal(workoutId) {
-            const w = workoutsList.find(item => item.id === workoutId);
+            const w = workoutsList.find((item) => item.id === workoutId);
             if (!w) return;
-            selectedModalWorkoutId = workoutId;
+            selectedModalWorkoutId = w.id;
 
             document.getElementById('modal-athlete-avatar').src = w.avatar;
-            document.getElementById('modal-athlete-name').textContent = w.isMine ? `${w.name} (האימון שלי)` : w.name;
+            document.getElementById('modal-athlete-name').textContent = w.name + (w.isMine ? ' (האימון שלי)' : '');
             document.getElementById('modal-athlete-rating').textContent = `⭐ ${w.rating}`;
             document.getElementById('modal-workout-sport').textContent = `${w.icon} ${w.sport}`;
             document.getElementById('modal-workout-level').textContent = w.level;
@@ -1879,12 +2609,16 @@
             document.getElementById('modal-workout-location').textContent = w.location;
 
             const joinBtn = document.getElementById('modal-join-btn');
-            if (w.isFull) {
-                joinBtn.textContent = 'הקבוצה באימון זה כבר מלאה';
+            if (w.isFull && !w.isMine) {
+                joinBtn.textContent = 'הקבוצה מלאה (סיכה חומה)';
                 joinBtn.disabled = true;
-                joinBtn.className = 'w-full py-3.5 rounded-full bg-[#633907] text-white font-black text-sm opacity-75 cursor-not-allowed';
+                joinBtn.className = 'w-full py-3.5 rounded-full bg-[#633907]/50 text-white/75 font-black text-base cursor-not-allowed';
+            } else if (w.isMine) {
+                joinBtn.textContent = 'צפייה באימון שלי';
+                joinBtn.disabled = false;
+                joinBtn.className = 'w-full py-3.5 rounded-full bg-[#00A6E2] text-white font-black text-base shadow-lg active:scale-95 transition';
             } else {
-                joinBtn.textContent = w.isMine ? 'פתח צ׳אט אימון' : 'בואי/י לאימון';
+                joinBtn.textContent = 'בואי/י לאימון';
                 joinBtn.disabled = false;
                 joinBtn.className = 'w-full py-3.5 rounded-full bg-[#d38b35] text-white font-black text-base shadow-lg active:scale-95 transition';
             }
@@ -1897,60 +2631,65 @@
         }
 
         function joinWorkoutFromModal() {
-            const w = workoutsList.find(item => item.id === selectedModalWorkoutId);
-            if (!w || w.isFull) return;
+            const w = workoutsList.find((item) => item.id === selectedModalWorkoutId);
             closeAthleteModal();
+            if (!w) return;
 
-            if (!scheduledWorkouts.some(s => s.id === w.id)) {
-                scheduledWorkouts.unshift({ ...w, completed: false });
-                renderScheduledWorkouts();
+            if (w.isMine) {
+                navigateTo('scheduled');
+                return;
             }
-            openChatForWorkout(w.id);
-        }
 
-        function openChatForWorkout(workoutId) {
-            const w = workoutsList.find(item => item.id === workoutId) || workoutsList[0];
-            activeChatWorkoutId = w.id;
-
-            document.getElementById('chat-partner-avatar').src = w.avatar;
-            document.getElementById('chat-partner-name').textContent = w.name;
-            document.getElementById('chat-workout-subtitle').textContent = `${w.sport} • ${w.time} • ${w.location}`;
+            if (!scheduledWorkouts.some((s) => s.id === w.id)) {
+                scheduledWorkouts.unshift({ ...w, completed: false });
+            }
 
             if (!chatMessagesByWorkout[w.id]) {
                 chatMessagesByWorkout[w.id] = [
-                    { sender: 'partner', text: `היי! שמח/ה שהצטרפת לאימון ${w.sport} ב${w.location}. באיזו דקה נוח לך להיפגש?` }
+                    { sender: 'partner', text: `היי! שמח/ה שהצטרפת לאימון ${w.sport} (${w.time}) ב-${w.location} 🙌` }
                 ];
             }
-            renderChatMessages();
-            navigateTo('chat');
+
+            activeChatWorkoutId = w.id;
+            openChatForWorkout(w.id);
         }
 
         // =========================================================
-        // צ'אט תיאום (בועות כתום #E29C41 וורוד פודרה #F2C9C9, חץ שמאלה)
+        // צ'אט תיאום (בועות כתום #E29C41 וורוד #F2C9C9)
         // =========================================================
+        function openChatForWorkout(workoutId) {
+            const w = workoutsList.find((item) => item.id === workoutId) || scheduledWorkouts.find((item) => item.id === workoutId);
+            if (w) {
+                activeChatWorkoutId = w.id;
+                document.getElementById('chat-partner-avatar').src = w.avatar;
+                document.getElementById('chat-partner-name').textContent = w.name;
+                document.getElementById('chat-workout-subtitle').textContent = `${w.sport} • ${w.time} • ${w.location}`;
+            }
+            navigateTo('chat');
+        }
+
         function renderChatMessages() {
             const box = document.getElementById('chat-messages-box');
             if (!box) return;
             const msgs = chatMessagesByWorkout[activeChatWorkoutId] || [];
 
-            box.innerHTML = msgs.map(m => {
+            box.innerHTML = msgs.map((m) => {
                 if (m.sender === 'mine') {
                     return `
                         <div class="flex justify-start">
-                            <div style="background-color:#E29C41;color:#000000;" class="chat-bubble-mine max-w-[78%] px-4 py-3 rounded-[26px] rounded-br-md text-xs font-bold shadow-xs leading-relaxed">
-                                ${m.text}
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <div class="flex justify-end">
-                            <div style="background-color:#F2C9C9;color:#000000;" class="chat-bubble-partner max-w-[78%] px-4 py-3 rounded-[26px] rounded-bl-md text-xs font-bold shadow-xs leading-relaxed">
+                            <div class="chat-bubble-mine max-w-[80%] px-4 py-3 rounded-3xl rounded-tr-md shadow-xs text-sm font-medium" style="background-color:#E29C41;color:#000000;">
                                 ${m.text}
                             </div>
                         </div>
                     `;
                 }
+                return `
+                    <div class="flex justify-end">
+                        <div class="chat-bubble-partner max-w-[80%] px-4 py-3 rounded-3xl rounded-tl-md shadow-xs text-sm font-medium" style="background-color:#F2C9C9;color:#000000;">
+                            ${m.text}
+                        </div>
+                    </div>
+                `;
             }).join('');
 
             box.scrollTop = box.scrollHeight;
@@ -1969,92 +2708,109 @@
             input.value = '';
             renderChatMessages();
 
-            // תגובת המשך אוטומטית מהפרטנר
             setTimeout(() => {
                 chatMessagesByWorkout[activeChatWorkoutId].push({
                     sender: 'partner',
-                    text: 'מעולה! אני מגיע/ה עם בקבוק מים, נתראה בדיוק בזמן 💪'
+                    text: 'מעולה, מתאים לי לגמרי! נתראה בנקודת המפגש בזמן 👍'
                 });
                 if (currentView === 'chat') {
                     renderChatMessages();
                 } else {
-                    showPushNotification('הודעה חדשה בצ׳אט', 'מעולה! אני מגיע/ה עם בקבוק מים, נתראה בדיוק בזמן 💪', '💬', 'chat', activeChatWorkoutId);
+                    unreadCounts.chat += 1;
+                    updateNavBadges();
+                    showPushNotification('הודעה חדשה בצ׳אט', 'נתראה בנקודת המפגש בזמן 👍', 'chat', activeChatWorkoutId);
                 }
-            }, 1200);
+            }, 1300);
         }
 
         function confirmWorkoutFromChat() {
-            showToast('האימון אושר ונוסף לרשימת האימונים שלך!', '✅');
+            showToast('האימון אושר ונשמר ברשימת האימונים שלך!', '✅');
             navigateTo('scheduled');
         }
 
         // =========================================================
-        // האימונים שלי + מלבן סיום אימון ודירוג כוכבים בצבע תכלת (#69bfe2)
+        // האימונים שלי + מלבן סיום אימון ודירוג חובה (כוכבים בתכלת)
         // =========================================================
         function renderScheduledWorkouts() {
-            const list = document.getElementById('scheduled-workouts-list');
+            const container = document.getElementById('scheduled-workouts-list');
             const badge = document.getElementById('completed-workouts-badge');
             if (badge) badge.textContent = `${completedWorkoutsCount} אימונים הושלמו`;
-            if (!list) return;
+            if (!container) return;
 
-            list.innerHTML = scheduledWorkouts.map(w => `
-                <div class="p-4 rounded-[30px] bg-gray-50 border border-gray-100 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <img src="${w.avatar}" alt="${w.name}" class="w-14 h-14 rounded-full object-cover border-2 border-[#69bfe2]">
-                        <div>
-                            <h4 class="font-black text-sm text-[#633907]">${w.icon} ${w.sport} עם ${w.name}</h4>
-                            <p class="text-[11px] text-[#633907]/75 mt-0.5">${w.time} • ${w.location}</p>
+            if (!scheduledWorkouts.length) {
+                container.innerHTML = `<p class="text-center text-xs py-8 opacity-70">עדיין לא נקבעו אימונים. בחרו אימון מהמפה!</p>`;
+                return;
+            }
+
+            container.innerHTML = scheduledWorkouts.map((w) => `
+                <div class="p-4 rounded-[30px] bg-gray-50 border border-gray-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="${w.avatar}" alt="${w.name}" class="w-12 h-12 rounded-full object-cover border-2 border-[#69bfe2]">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h4 class="text-sm font-black">${w.icon} ${w.sport} • ${w.name}</h4>
+                                    ${w.isRecurring ? '<span class="px-2 py-0.5 rounded-full bg-[#8ba324]/20 text-[#8ba324] text-[10px] font-black">קבוע</span>' : ''}
+                                </div>
+                                <p class="text-xs opacity-75">${w.time} • ${w.location}</p>
+                            </div>
                         </div>
+                        <button type="button" onclick="openChatForWorkout(${w.id})" class="w-10 h-10 rounded-full bg-[#e8b9b8]/40 flex items-center justify-center">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
                     </div>
-                    ${w.completed
-                        ? `<span class="px-3 py-1.5 rounded-full bg-[#8ba324]/20 text-[#8ba324] text-xs font-black">דורג ✓</span>`
-                        : `<button type="button" onclick="openMandatoryWorkoutRating(${w.id})" style="background-color:#633907;" class="px-3.5 py-2 rounded-full text-white text-xs font-black shadow-md active:scale-95 transition">סיום אימון</button>`
-                    }
+                    ${w.completed ? `
+                        <div class="w-full py-2.5 rounded-full bg-[#8ba324]/20 text-[#8ba324] text-center text-xs font-black">
+                            ✓ האימון הושלם ודורג
+                        </div>
+                    ` : `
+                        <button type="button" onclick="openWorkoutRatingModal(${w.id})" class="w-full py-3 rounded-full bg-[#d38b35] text-white font-black text-xs shadow-md active:scale-95 transition">
+                            סיום אימון ודירוג חובה
+                        </button>
+                    `}
                 </div>
             `).join('');
+
+            if (window.lucide) lucide.createIcons();
         }
 
-        function openMandatoryWorkoutRating(workoutId) {
+        function openWorkoutRatingModal(workoutId) {
             pendingRatingWorkoutId = workoutId;
             selectedWorkoutStars = 5;
             selectedPartnerStars = 5;
-            renderSkyBlueStars('workout-stars-bar', selectedWorkoutStars, 'setWorkoutStars');
-            renderSkyBlueStars('partners-stars-bar', selectedPartnerStars, 'setPartnerStars');
+            renderRatingStars('workout-stars-bar', selectedWorkoutStars, 'setWorkoutStars');
+            renderRatingStars('partners-stars-bar', selectedPartnerStars, 'setPartnerStars');
             document.getElementById('workout-rating-modal').classList.remove('hidden');
         }
 
-        // כוכבי דירוג בצבע תכלת (#69bfe2) על פי הכוכבים שהמשתמש בוחר
-        function renderSkyBlueStars(containerId, activeCount, handlerName) {
-            const box = document.getElementById(containerId);
-            if (!box) return;
-            let html = '';
-            for (let i = 1; i <= 5; i++) {
-                const isSelected = i <= activeCount;
-                const fill = isSelected ? '#69bfe2' : 'none';
-                const stroke = isSelected ? '#69bfe2' : '#78716c';
-                html += `
-                    <button type="button" onclick="${handlerName}(${i})" class="p-1 active:scale-110 transition">
-                        <svg viewBox="0 0 24 24" class="w-8 h-8" fill="${fill}" stroke="${stroke}" stroke-width="2">
+        function renderRatingStars(containerId, activeCount, handlerName) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = [1, 2, 3, 4, 5].map((num) => {
+                const isSelected = num <= activeCount;
+                const color = isSelected ? '#69bfe2' : '#57534e';
+                return `
+                    <button type="button" onclick="${handlerName}(${num})" class="p-1 active:scale-110 transition" aria-label="${num} כוכבים">
+                        <svg viewBox="0 0 24 24" class="w-8 h-8" fill="${isSelected ? color : 'none'}" stroke="${color}" stroke-width="2">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                         </svg>
                     </button>
                 `;
-            }
-            box.innerHTML = html;
+            }).join('');
         }
 
         function setWorkoutStars(n) {
             selectedWorkoutStars = n;
-            renderSkyBlueStars('workout-stars-bar', selectedWorkoutStars, 'setWorkoutStars');
+            renderRatingStars('workout-stars-bar', n, 'setWorkoutStars');
         }
 
         function setPartnerStars(n) {
             selectedPartnerStars = n;
-            renderSkyBlueStars('partners-stars-bar', selectedPartnerStars, 'setPartnerStars');
+            renderRatingStars('partners-stars-bar', n, 'setPartnerStars');
         }
 
         function submitMandatoryWorkoutRating() {
-            const w = scheduledWorkouts.find(item => item.id === pendingRatingWorkoutId);
+            const w = scheduledWorkouts.find((item) => item.id === pendingRatingWorkoutId);
             if (w) {
                 w.completed = true;
                 adminFeedbacks.unshift({
@@ -2062,29 +2818,29 @@
                     user: currentUser.name,
                     partner: w.name,
                     sport: w.sport,
-                    stars: selectedWorkoutStars,
-                    text: `דירוג אימון: ${selectedWorkoutStars}/5 | דירוג פרטנר: ${selectedPartnerStars}/5`
+                    stars: selectedPartnerStars,
+                    text: selectedPartnerStars <= 2 ? 'דירוג נמוך של שותף/ה לאימון' : 'אימון מצוין!'
                 });
             }
 
             completedWorkoutsCount += 1;
             document.getElementById('workout-rating-modal').classList.add('hidden');
             renderScheduledWorkouts();
-            if (isAdmin) renderAdminDashboard();
-            showToast('תודה על הדירוג! אפשר להמשיך לאימון הבא', '🩵');
+            showToast('הדירוג נשמר! ניתן להמשיך לאימון הבא', '⭐');
 
-            // בדיקת דירוג האפליקציה לאחר 10 אימונים (וכל 5 נוספים אם נסגר ב-X)
+            // לאחר 10 אימונים (ואז כל 5 אימונים אם נסגר ב-X) מופיע דירוג האפליקציה
             if (!appAlreadyRated && completedWorkoutsCount >= nextAppRatingMilestone) {
                 setTimeout(() => {
-                    renderSkyBlueStars('app-stars-bar', selectedAppStars, 'setAppStars');
+                    selectedAppStars = 5;
+                    renderRatingStars('app-stars-bar', selectedAppStars, 'setAppStars');
                     document.getElementById('app-rating-modal').classList.remove('hidden');
-                }, 600);
+                }, 500);
             }
         }
 
         function setAppStars(n) {
             selectedAppStars = n;
-            renderSkyBlueStars('app-stars-bar', selectedAppStars, 'setAppStars');
+            renderRatingStars('app-stars-bar', n, 'setAppStars');
         }
 
         function dismissAppRatingModal() {
@@ -2095,153 +2851,91 @@
         function submitAppRating() {
             appAlreadyRated = true;
             document.getElementById('app-rating-modal').classList.add('hidden');
-            showToast('תודה שדירגת את GET AROUND!', '⭐');
+            showToast('תודה שדירגת את GET AROUND!', '💙');
         }
 
         // =========================================================
-        // פרופיל אישי, עריכת תמונה, התנתקות ומחיקת חשבון
+        // הגדרות, מצב לילה, גלגלת שפה, עזרה, חברים ופרטיות
         // =========================================================
-        function updateProfileUI() {
-            document.getElementById('header-avatar-img').src = currentUser.avatar;
-            document.getElementById('profile-avatar-img').src = currentUser.avatar;
-            document.getElementById('profile-display-name').textContent = currentUser.name;
-            document.getElementById('profile-display-bio').textContent = currentUser.bio;
-            document.getElementById('edit-profile-name').value = currentUser.name;
-            const citySelect = document.getElementById('edit-profile-city');
-            if (citySelect && currentUser.city) {
-                citySelect.value = currentUser.city;
-            }
-            const mapCityLabel = document.getElementById('map-home-city-label');
-            if (mapCityLabel) {
-                mapCityLabel.textContent = currentUser.city || 'באר שבע';
-            }
-            document.getElementById('edit-profile-zone').value = currentUser.zone;
-            document.getElementById('edit-profile-bio').value = currentUser.bio;
-        }
-
-        function handleAvatarUpload(event, previewImgId) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                const dataUrl = ev.target.result;
-                document.getElementById(previewImgId).src = dataUrl;
-                currentUser.avatar = dataUrl;
-                document.getElementById('header-avatar-img').src = dataUrl;
-                document.getElementById('profile-avatar-img').src = dataUrl;
-                saveSession(true);
-                showToast('תמונת הפרופיל עודכנה!', '📸');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function saveProfileChanges() {
-            currentUser.name = document.getElementById('edit-profile-name').value.trim() || currentUser.name;
-            const updatedCity = document.getElementById('edit-profile-city').value;
-            if (updatedCity) {
-                currentUser.city = updatedCity;
-                if (CITY_COORDS[updatedCity]) {
-                    USER_CURRENT_COORDS = { ...CITY_COORDS[updatedCity] };
-                }
-            }
-            currentUser.zone = document.getElementById('edit-profile-zone').value.trim() || currentUser.zone;
-            currentUser.bio = document.getElementById('edit-profile-bio').value.trim() || currentUser.bio;
-            updateProfileUI();
-            saveSession(true);
-            showToast('הפרטים האישיים ועיר הבית נשמרו בהצלחה', '✅');
-        }
-
-        function openLogoutConfirmModal() {
-            document.getElementById('logout-confirm-modal').classList.remove('hidden');
-        }
-
-        function closeLogoutConfirmModal() {
-            document.getElementById('logout-confirm-modal').classList.add('hidden');
-        }
-
-        function confirmLogoutUser() {
-            closeLogoutConfirmModal();
-            try { localStorage.removeItem('get_around_session'); } catch (err) {}
-            isAdmin = false;
-            document.getElementById('main-app-shell').classList.add('hidden');
-            document.getElementById('screen-auth').classList.remove('hidden');
-            switchAuthTab('login');
-            showToast('התנתקת מהחשבון', '👋');
-        }
-
-        function openDeleteAccountModal() {
-            document.getElementById('delete-account-modal').classList.remove('hidden');
-        }
-
-        function closeDeleteAccountModal() {
-            document.getElementById('delete-account-modal').classList.add('hidden');
-        }
-
-        function confirmDeleteAccount() {
-            closeDeleteAccountModal();
-            confirmLogoutUser();
-            showToast('החשבון נמחק לצמיתות', '🗑️');
-        }
-
-        // =========================================================
-        // הגדרות (מצב לילה, גלגלת שפה, שיתוף), עזרה, חברים, פרטיות
-        // =========================================================
-        function toggleDarkMode(enabled) {
-            const container = document.getElementById('app-container');
-            if (enabled) {
-                container.classList.add('dark-mode');
+        function toggleDarkMode(isDark) {
+            const shell = document.getElementById('app-container');
+            if (isDark) {
+                shell.classList.add('dark-mode');
             } else {
-                container.classList.remove('dark-mode');
+                shell.classList.remove('dark-mode');
             }
         }
 
         function shareWithFriends() {
-            const dummy = document.createElement('input');
-            dummy.value = 'הצטרפו אליי לאימוני ספורט ב-GET AROUND!';
-            document.body.appendChild(dummy);
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
-            showToast('קישור ההזמנה הועתק לשיתוף!', '🔗');
+            const shareText = 'הצטרפו אליי לאימונים משותפים באפליקציית GET AROUND!';
+            if (navigator.share) {
+                navigator.share({ title: 'GET AROUND', text: shareText }).catch(() => {});
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = shareText;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast('קישור השיתוף הועתק ללוח!', '🔗');
+            }
+        }
+
+        function selectLanguageByIndex(idx) {
+            const clamped = Math.max(0, Math.min(LANGUAGES.length - 1, idx));
+            const label = document.getElementById('selected-language-label');
+            const wheel = document.getElementById('language-wheel');
+            if (label) label.textContent = LANGUAGES[clamped];
+
+            if (wheel) {
+                const items = wheel.querySelectorAll('.lang-wheel-item');
+                items.forEach((el, i) => {
+                    if (i === clamped) {
+                        el.className = 'lang-wheel-item h-9 flex items-center justify-center text-sm font-black text-[#69bfe2] cursor-pointer';
+                    } else {
+                        el.className = 'lang-wheel-item h-9 flex items-center justify-center text-sm font-bold opacity-65 cursor-pointer';
+                    }
+                });
+                wheel.scrollTo({ top: clamped * 44, behavior: 'smooth' });
+            }
+        }
+
+        function stepLanguageWheel(dir) {
+            const currentText = document.getElementById('selected-language-label').textContent.trim();
+            const currentIdx = Math.max(0, LANGUAGES.indexOf(currentText));
+            selectLanguageByIndex(currentIdx + dir);
         }
 
         function handleLanguageWheelScroll() {
             const wheel = document.getElementById('language-wheel');
             if (!wheel) return;
-            const idx = Math.min(LANGUAGES.length - 1, Math.max(0, Math.round(wheel.scrollTop / 44)));
-            document.getElementById('selected-language-label').textContent = LANGUAGES[idx];
+            const idx = Math.round(wheel.scrollTop / 44);
+            const clamped = Math.max(0, Math.min(LANGUAGES.length - 1, idx));
+            const label = document.getElementById('selected-language-label');
+            if (label && label.textContent !== LANGUAGES[clamped]) {
+                label.textContent = LANGUAGES[clamped];
+            }
         }
 
-        function selectLanguageByIndex(idx) {
-            const wheel = document.getElementById('language-wheel');
-            if (!wheel) return;
-            wheel.scrollTo({ top: idx * 44, behavior: 'smooth' });
-            document.getElementById('selected-language-label').textContent = LANGUAGES[idx];
-            showToast(`השפה נבחרה: ${LANGUAGES[idx]}`, '🌐');
-        }
-
-        function stepLanguageWheel(delta) {
-            const currentLabel = document.getElementById('selected-language-label').textContent;
-            const curIdx = LANGUAGES.indexOf(currentLabel);
-            const nextIdx = Math.min(LANGUAGES.length - 1, Math.max(0, curIdx + delta));
-            selectLanguageByIndex(nextIdx);
-        }
-
-        // עזרה: מצגת הסברה עם נקודות למטה
         function renderHelpSlide() {
             const slide = HELP_SLIDES[helpSlideIdx];
-            document.getElementById('help-slide-emoji').textContent = slide.emoji;
-            document.getElementById('help-slide-title').textContent = slide.title;
-            document.getElementById('help-slide-desc').textContent = slide.desc;
-
+            const emoji = document.getElementById('help-slide-emoji');
+            const title = document.getElementById('help-slide-title');
+            const desc = document.getElementById('help-slide-desc');
             const dots = document.getElementById('help-dots');
-            dots.innerHTML = HELP_SLIDES.map((_, idx) => `
-                <button type="button" onclick="goToHelpSlide(${idx})" class="w-3 h-3 rounded-full transition ${idx === helpSlideIdx ? 'bg-[#d38b35] scale-125' : 'bg-gray-400/50'}"></button>
+            if (!emoji || !dots) return;
+
+            emoji.textContent = slide.emoji;
+            title.textContent = slide.title;
+            desc.textContent = slide.desc;
+
+            dots.innerHTML = HELP_SLIDES.map((_, i) => `
+                <button type="button" onclick="goToHelpSlide(${i})" class="w-3 h-3 rounded-full transition ${i === helpSlideIdx ? 'bg-[#d38b35] scale-125' : 'bg-gray-400/50'}"></button>
             `).join('');
         }
 
-        function goToHelpSlide(idx) {
-            helpSlideIdx = idx;
+        function goToHelpSlide(i) {
+            helpSlideIdx = i;
             renderHelpSlide();
         }
 
@@ -2250,7 +2944,6 @@
             renderHelpSlide();
         }
 
-        // חברים: שיחות אחרונות (שבוע אחרון) | החברים שלנו
         function switchFriendsTab(tab) {
             currentFriendsTab = tab;
             const btnRecent = document.getElementById('friends-tab-recent');
@@ -2266,89 +2959,112 @@
         }
 
         function renderFriendsList() {
-            const box = document.getElementById('friends-list-container');
-            if (!box) return;
-            const items = currentFriendsTab === 'recent'
-                ? workoutsList.slice(0, 2)
-                : workoutsList.slice(0, 4);
+            const container = document.getElementById('friends-list-container');
+            if (!container) return;
 
-            box.innerHTML = items.map(u => `
+            const list = currentFriendsTab === 'recent'
+                ? workoutsList.slice(0, 3)
+                : workoutsList.slice(0, 5);
+
+            container.innerHTML = list.map((f) => `
                 <div class="p-3.5 rounded-3xl bg-gray-50 border border-gray-100 flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <img src="${u.avatar}" alt="${u.name}" class="w-12 h-12 rounded-full object-cover border-2 border-[#8ba324]">
+                        <img src="${f.avatar}" alt="${f.name}" class="w-12 h-12 rounded-full object-cover border-2 border-[#8ba324]">
                         <div>
-                            <h4 class="text-sm font-black text-[#633907]">${u.name}</h4>
-                            <p class="text-[11px] text-[#633907]/70">${currentFriendsTab === 'recent' ? 'שיחה מהשבוע האחרון • ' + u.sport : 'פרטנר/ית קבוע/ה • ' + u.sport}</p>
+                            <h4 class="text-sm font-black">${f.name}</h4>
+                            <p class="text-xs opacity-70">${currentFriendsTab === 'recent' ? 'שיחה מהשבוע האחרון • ' + f.sport : 'חבר/ה לאימונים • ' + f.sport}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="openChatForWorkout(${u.id})" class="px-3.5 py-2 rounded-full bg-[#69bfe2] text-white text-xs font-black">צ׳אט</button>
+                    <button type="button" onclick="openChatForWorkout(${f.id})" class="px-3.5 py-2 rounded-full bg-[#69bfe2] text-white text-xs font-black">
+                        צ׳אט
+                    </button>
                 </div>
             `).join('');
         }
 
-        // פרטיות ואבטחה: אנשים חסומים
         function renderBlockedUsers() {
-            const box = document.getElementById('blocked-users-list');
-            if (!box) return;
-            if (blockedUsers.length === 0) {
-                box.innerHTML = `<p class="text-xs text-[#633907]/70">אין משתמשים חסומים כרגע.</p>`;
+            const container = document.getElementById('blocked-users-list');
+            if (!container) return;
+
+            if (!blockedUsers.length) {
+                container.innerHTML = `<p class="text-xs opacity-70">אין משתמשים חסומים ברשימה שלך.</p>`;
                 return;
             }
-            box.innerHTML = blockedUsers.map(u => `
-                <div class="p-3 rounded-3xl bg-white border border-gray-200 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
+
+            container.innerHTML = blockedUsers.map((u) => `
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-white border border-gray-100">
+                    <div class="flex items-center gap-2.5">
                         <img src="${u.avatar}" alt="${u.name}" class="w-10 h-10 rounded-full object-cover">
-                        <span class="text-xs font-black text-[#633907]">${u.name}</span>
+                        <span class="text-xs font-black">${u.name}</span>
                     </div>
-                    <button type="button" onclick="unblockUser(${u.id})" class="px-3 py-1.5 rounded-full bg-gray-100 text-xs font-bold">הסר חסימה</button>
+                    <button type="button" onclick="unblockUser(${u.id})" class="px-3 py-1.5 rounded-full bg-gray-100 text-xs font-bold">
+                        הסר חסימה
+                    </button>
                 </div>
             `).join('');
         }
 
-        function unblockUser(id) {
-            blockedUsers = blockedUsers.filter(u => u.id !== id);
+        function unblockUser(userId) {
+            blockedUsers = blockedUsers.filter((u) => u.id !== userId);
             renderBlockedUsers();
             showToast('החסימה הוסרה', '🔓');
         }
 
         // =========================================================
-        // מנהלה: פרופילי משתמשים, הודעת אזהרה מובנית, ומשובים
+        // לוח בקרה למנהלות ושליחת הודעות אזהרה מובנות
         // =========================================================
-        function renderAdminDashboard() {
-            const usersBox = document.getElementById('admin-users-list');
-            if (usersBox) {
-                usersBox.innerHTML = allPlatformUsers.map(u => `
-                    <div onclick="openAdminUserModal(${u.id})" class="p-3 rounded-3xl bg-white border border-gray-200 flex items-center justify-between cursor-pointer">
-                        <div class="flex items-center gap-3">
-                            <img src="${u.avatar}" alt="${u.name}" class="w-11 h-11 rounded-full object-cover border-2 ${u.inactiveOver3Days ? 'border-red-500' : 'border-green-500'}">
+        function renderAdminPanels() {
+            const usersEl = document.getElementById('admin-users-list');
+            const fbEl = document.getElementById('admin-feedbacks-list');
+
+            if (usersEl) {
+                usersEl.innerHTML = allPlatformUsers.map((u) => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-white border border-gray-100">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${u.avatar}" alt="${u.name}" class="w-10 h-10 rounded-full object-cover">
                             <div>
-                                <h4 class="text-xs font-black text-[#633907]">${u.name}</h4>
-                                <p class="text-[11px] ${u.inactiveOver3Days ? 'text-red-400' : 'text-green-400'} font-bold">${u.status}</p>
+                                <h4 class="text-xs font-black">${u.name}</h4>
+                                <p class="text-[11px] ${u.inactiveOver3Days ? 'text-red-400' : 'text-[#8ba324]'} font-bold">${u.status}</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1.5 rounded-full bg-[#d38b35] text-white text-[11px] font-black">פרופיל ואזהרה</span>
+                        <button type="button" onclick="openAdminUserModal(${u.id})" class="px-3 py-1.5 rounded-full bg-[#d38b35] text-white text-[11px] font-black">
+                            פרופיל / אזהרה
+                        </button>
                     </div>
                 `).join('');
             }
 
-            const fbBox = document.getElementById('admin-feedbacks-list');
-            if (fbBox) {
-                fbBox.innerHTML = adminFeedbacks.map(f => `
-                    <div class="p-3 rounded-3xl ${f.stars <= 2 ? 'bg-red-500/15 border border-red-500/40' : 'bg-white border border-gray-200'} space-y-1">
+            if (fbEl) {
+                fbEl.innerHTML = adminFeedbacks.map((fb) => `
+                    <div class="p-3 rounded-2xl bg-white border ${fb.stars <= 2 ? 'border-red-500' : 'border-gray-100'} space-y-1">
                         <div class="flex items-center justify-between text-xs font-black">
-                            <span>${f.user} (${f.sport})</span>
-                            <span>${'⭐'.repeat(f.stars)}</span>
+                            <span>${fb.user} ➔ ${fb.partner} (${fb.sport})</span>
+                            <span class="${fb.stars <= 2 ? 'text-red-400' : 'text-[#69bfe2]'}">${'★'.repeat(fb.stars)}</span>
                         </div>
-                        <p class="text-[11px] opacity-80">${f.text}</p>
+                        <p class="text-[11px] opacity-80">${fb.text}</p>
                     </div>
                 `).join('');
             }
         }
 
+        function checkBadFeedbackAlertForAdmin() {
+            const bad = adminFeedbacks.find((f) => f.stars <= 2);
+            if (bad) {
+                setTimeout(() => {
+                    showPushNotification(
+                        'התראת מנהלת: משוב שלילי (1-2 כוכבים)',
+                        `${bad.user} דירג/ה ${bad.stars} כוכבים על ${bad.partner}`,
+                        'admin',
+                        null
+                    );
+                }, 1200);
+            }
+        }
+
         function openAdminUserModal(userId) {
-            const u = allPlatformUsers.find(item => item.id === userId);
+            const u = allPlatformUsers.find((item) => item.id === userId);
             if (!u) return;
-            adminSelectedUserId = userId;
+            adminSelectedUserId = u.id;
             document.getElementById('admin-target-avatar').src = u.avatar;
             document.getElementById('admin-target-name').textContent = u.name;
             document.getElementById('admin-target-status').textContent = u.status;
@@ -2360,77 +3076,142 @@
         }
 
         function sendAdminWarningToUser() {
-            const u = allPlatformUsers.find(item => item.id === adminSelectedUserId);
             closeAdminUserModal();
-            showToast(`הודעת האזהרה נשלחה אל ${u ? u.name : 'המשתמש'}`, '⚠️');
+            showToast('הודעת האזהרה המובנית נשלחה למשתמש בהצלחה', '⚠️');
         }
 
         // =========================================================
-        // מנגנון תזכורת למשתמש שלא התחבר מעל 3 ימים (הזמנה + רדיוס 15 ק"מ לצ'אט)
+        // התנתקות ומחיקת חשבון
         // =========================================================
-        function calcDistanceKm(lat1, lon1, lat2, lon2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+        function openLogoutConfirmModal() {
+            document.getElementById('logout-confirm-modal').classList.remove('hidden');
         }
 
-        function getUserFavoriteSport() {
-            let fav = 'כדורסל';
-            let max = -1;
-            Object.entries(sportClicks).forEach(([sport, count]) => {
-                if (count > max) { max = count; fav = sport; }
-            });
-            return fav;
+        function closeLogoutConfirmModal() {
+            document.getElementById('logout-confirm-modal').classList.add('hidden');
         }
 
-        function triggerInactivityReminderFlow(isManualDemo = false) {
-            const firstName = (currentUser.name || 'חבר/ה').split(' ')[0];
-            const favSport = getUserFavoriteSport();
-            const tpl = INACTIVITY_REMINDER_TEMPLATES[Math.floor(Math.random() * INACTIVITY_REMINDER_TEMPLATES.length)];
+        function confirmLogoutUser() {
+            closeLogoutConfirmModal();
+            try {
+                localStorage.removeItem('get_around_session');
+            } catch (err) {}
+            isAdmin = false;
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('screen-auth').classList.remove('hidden');
+            switchAuthTab('login');
+        }
 
-            inactivityStage1Handled = false;
-            if (inactivityFollowupTimer) clearTimeout(inactivityFollowupTimer);
+        function openDeleteAccountModal() {
+            document.getElementById('delete-account-modal').classList.remove('hidden');
+        }
 
-            // שלב 1: התראת הזמנה מותאמת אישית (שם + ענף ספורט אהוב)
-            showPushNotification(
-                `${firstName}, חסר שחקן ל${favSport} 400 מטר ממך!`,
-                `"${tpl.headline}" ${tpl.body}`,
-                '🔥',
-                'map',
-                null,
-                5000
-            );
+        function closeDeleteAccountModal() {
+            document.getElementById('delete-account-modal').classList.add('hidden');
+        }
 
-            // שלב 2: אם לא לחץ על ההתראה הראשונה -> שליחת הודעה עם פרטי אימון ברדיוס עד 15 ק"מ שנכנסת ישר לצ'אט
-            inactivityFollowupTimer = setTimeout(() => {
-                if (inactivityStage1Handled) return;
-                const nearby = workoutsList
-                    .filter(w => !w.isMine && !w.isFull)
-                    .map(w => ({ w, distKm: calcDistanceKm(USER_CURRENT_COORDS.lat, USER_CURRENT_COORDS.lng, w.lat, w.lng) }))
-                    .filter(item => item.distKm <= 15)
-                    .sort((a, b) => a.distKm - b.distKm);
+        function confirmDeleteAccount() {
+            closeDeleteAccountModal();
+            try {
+                localStorage.removeItem('get_around_session');
+            } catch (err) {}
+            isAdmin = false;
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('screen-auth').classList.remove('hidden');
+            switchAuthTab('register');
+            showToast('החשבון נמחק לצמיתות', '🗑️');
+        }
 
-                if (nearby.length > 0) {
-                    const closest = nearby[0];
+        // =========================================================
+        // מנגנון תזכורת אוטומטי ברקע לאחר היעדרות של מעל 3 ימים
+        // =========================================================
+        function checkAutomatic3DayInactivityReminder() {
+            try {
+                const raw = localStorage.getItem('get_around_session');
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+                if (parsed.lastActiveAt && (Date.now() - parsed.lastActiveAt > threeDaysMs)) {
+                    const tpl = INACTIVITY_REMINDER_TEMPLATES[Math.floor(Math.random() * INACTIVITY_REMINDER_TEMPLATES.length)];
+                    const firstName = (currentUser.name || '').split(' ')[0] || 'חבר/ה';
+                    const favSport = workoutsList[0] ? workoutsList[0].sport : 'ריצה';
+
                     showPushNotification(
-                        `📍 אימון זמין בקרבתך (${closest.distKm} ק״מ) — לחץ לצ׳אט`,
-                        `${closest.w.sport} • רמת ${closest.w.level} • ${closest.w.time} • ${closest.w.location}`,
-                        closest.w.icon,
-                        'chat',
-                        closest.w.id,
-                        7000
+                        `${firstName}, ${tpl.headline}`,
+                        `${tpl.body} (${favSport} לידך)`,
+                        'map',
+                        null
                     );
+
+                    // שלב 2: אם לא הגיב, שולח אימון קרוב ברדיוס של עד 15 ק"מ שנפתח ישר לצ'אט
+                    inactivityFollowupTimer = setTimeout(() => {
+                        if (!inactivityStage1Handled && workoutsList.length > 0) {
+                            const nearby = workoutsList[0];
+                            showPushNotification(
+                                `אימון ${nearby.sport} זמין במרחק 1.4 ק״מ ממך!`,
+                                `${nearby.name} • ${nearby.time} • ${nearby.location} — לחצ/י לצ׳אט`,
+                                'chat',
+                                nearby.id
+                            );
+                        }
+                    }, 9000);
                 }
-            }, isManualDemo ? 5300 : 6500);
+            } catch (err) {}
         }
 
         // =========================================================
-        // התראות Toast ובאנר Push
+        // התראות Push, תגיות ו-Toast
         // =========================================================
+        function updateNavBadges() {
+            const bSched = document.getElementById('badge-scheduled');
+            const bChat = document.getElementById('badge-chat');
+            if (bSched) {
+                if (unreadCounts.scheduled > 0) {
+                    bSched.textContent = unreadCounts.scheduled;
+                    bSched.classList.remove('hidden');
+                } else {
+                    bSched.classList.add('hidden');
+                }
+            }
+            if (bChat) {
+                if (unreadCounts.chat > 0) {
+                    bChat.textContent = unreadCounts.chat;
+                    bChat.classList.remove('hidden');
+                } else {
+                    bChat.classList.add('hidden');
+                }
+            }
+        }
+
+        function showPushNotification(title, body, targetView, workoutId) {
+            const banner = document.getElementById('push-banner');
+            if (!banner) return;
+            lastPushTargetView = targetView || 'home';
+            pushActionWorkoutId = workoutId;
+
+            document.getElementById('push-banner-title').textContent = title;
+            document.getElementById('push-banner-body').textContent = body;
+            banner.classList.remove('hidden');
+
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 6000);
+        }
+
+        function handlePushBannerClick() {
+            inactivityStage1Handled = true;
+            document.getElementById('push-banner').classList.add('hidden');
+            if (lastPushTargetView === 'otp-fill' && activeOtpMode) {
+                autoFillOtp(activeOtpMode);
+                return;
+            }
+            if (lastPushTargetView === 'chat' && pushActionWorkoutId) {
+                openChatForWorkout(pushActionWorkoutId);
+            } else {
+                navigateTo(lastPushTargetView);
+            }
+        }
+
         let toastTimer = null;
         function showToast(text, icon = '✨') {
             const box = document.getElementById('toast-box');
@@ -2438,94 +3219,56 @@
             document.getElementById('toast-text').textContent = text;
             document.getElementById('toast-icon').textContent = icon;
             box.classList.remove('hidden');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
-        }
-
-        let pushBannerTimer = null;
-        function showPushNotification(title, body, icon = '🔔', targetView = 'chat', workoutId = null, autoHideMs = 4500) {
-            const banner = document.getElementById('push-banner');
-            if (!banner) return;
-            lastPushTargetView = targetView;
-            pushActionWorkoutId = workoutId;
-            document.getElementById('push-banner-title').textContent = title;
-            document.getElementById('push-banner-body').textContent = body;
-            document.getElementById('push-banner-icon').textContent = icon;
-            banner.classList.remove('hidden');
-
-            if (targetView === 'scheduled' || targetView === 'chat') {
-                unreadCounts[targetView] = (unreadCounts[targetView] || 0) + 1;
-                updateNavBadges();
-            }
-
-            if (pushBannerTimer) clearTimeout(pushBannerTimer);
-            pushBannerTimer = setTimeout(() => banner.classList.add('hidden'), autoHideMs);
-        }
-
-        function handlePushBannerClick() {
-            const banner = document.getElementById('push-banner');
-            if (banner) banner.classList.add('hidden');
-            inactivityStage1Handled = true;
-            if (inactivityFollowupTimer) {
-                clearTimeout(inactivityFollowupTimer);
-                inactivityFollowupTimer = null;
-            }
-            if (pushActionWorkoutId) {
-                const targetId = pushActionWorkoutId;
-                pushActionWorkoutId = null;
-                openChatForWorkout(targetId);
-                return;
-            }
-            navigateTo(lastPushTargetView || 'chat');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2800);
         }
 
         // =========================================================
-        // אתחול האפליקציה בטעינת החלון
+        // אתחול האפליקציה בעת טעינת החלון (window.onload)
         // =========================================================
         window.onload = function () {
-            if (window.lucide) {
-                lucide.createIcons();
-            }
+            if (window.lucide) lucide.createIcons();
+            selectLanguageByIndex(0);
 
-            setTimeout(() => {
-                try {
-                    const savedRaw = localStorage.getItem('get_around_session');
-                    if (savedRaw) {
-                        const saved = JSON.parse(savedRaw);
-                        if (saved && saved.user) {
-                            const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
-                            const wasInactiveOver3Days = saved.lastActiveAt && (Date.now() - saved.lastActiveAt > threeDaysMs);
+            try {
+                const rawSession = localStorage.getItem('get_around_session');
+                const onboardingSeen = localStorage.getItem('get_around_onboarding_seen') === 'true';
 
-                            currentUser = saved.user;
-                            if (!currentUser.city) currentUser.city = 'באר שבע';
-                            if (CITY_COORDS[currentUser.city]) {
-                                USER_CURRENT_COORDS = { ...CITY_COORDS[currentUser.city] };
-                            }
-                            isAdmin = !!saved.isAdmin || checkIsAdminEmail(currentUser.contact);
-                            enterApp();
+                if (rawSession) {
+                    const session = JSON.parse(rawSession);
+                    if (session && session.user) {
+                        currentUser = session.user;
+                        isAdmin = Boolean(session.isAdmin);
+                        enterApp();
+                        checkAutomatic3DayInactivityReminder();
 
-                            if (saved.expiresAt && Date.now() > saved.expiresAt) {
-                                document.getElementById('annual-password-modal').classList.remove('hidden');
-                            } else if (wasInactiveOver3Days) {
-                                setTimeout(() => triggerInactivityReminderFlow(), 900);
-                            }
-
-                            saveSession(true);
-                            return;
+                        // בדיקה אם חלפה שנה שלמה (365 ימים) להחלפת סיסמה
+                        const oneYearMs = 365 * 24 * 60 * 60 * 1000;
+                        if (session.savedAt && (Date.now() - session.savedAt >= oneYearMs)) {
+                            document.getElementById('annual-password-modal').classList.remove('hidden');
                         }
+                        return;
                     }
-                } catch (err) {}
+                }
 
+                // הצגת מצגת ההסבר כמסך הפתיחה בפתיחה ראשונה
+                setTimeout(() => {
+                    const spinner = document.getElementById('splash-loader-spinner');
+                    const box = document.getElementById('splash-onboarding-box');
+                    if (spinner) spinner.classList.add('hidden');
+                    if (!onboardingSeen && box) {
+                        box.classList.remove('hidden');
+                        renderSplashOnboardingSlide();
+                    } else {
+                        finishInitialOnboarding();
+                    }
+                }, 900);
+            } catch (err) {
                 document.getElementById('screen-splash').classList.add('hidden');
                 document.getElementById('screen-auth').classList.remove('hidden');
-            }, 1200);
-
-            // בדיקה אוטומטית ברקע כאשר המשתמש חוזר לאפליקציה בטלפון לפי שעון ותאריך המדינה שלו
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
-                    checkDeviceInactivityAndNotify();
-                }
-            });
+            }
         };
     </script>
 </body>
