@@ -4123,5 +4123,29 @@
         };
     </script>
     <datalist id="il-places"></datalist>
+<!-- Firebase (project: getaround02) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  // Firebase web config is public by design; protect data with Security Rules and restrict the API key to your domain.
+  const firebaseConfig = {
+    apiKey: "AIzaSyBntrFV52xqM2cpi_kAJIbZr9TRYEhv58g",
+    authDomain: "getaround02.firebaseapp.com",
+    projectId: "getaround02",
+    storageBucket: "getaround02.firebasestorage.app",
+    messagingSenderId: "413524301750",
+    appId: "1:413524301750:web:5a9f5d3dc9ad96592d9317",
+    measurementId: "G-ENM4FNVFLG"
+  };
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    window.gaFirebase = { app, analytics: null };
+    isSupported().then(ok => { if (ok) window.gaFirebase.analytics = getAnalytics(app); }).catch(() => {});
+  } catch (e) {
+    console.warn("Firebase init failed", e);
+  }
+</script>
 </body>
 </html>
